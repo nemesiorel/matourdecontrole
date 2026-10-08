@@ -1,0 +1,70 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/mcp.json",
+  "name": "matourdecontrole-cv-mcp",
+  "title": "Orel FOTSO — WebMCP Agent Interface",
+  "description": "Interface WebMCP permettant aux agents et crawlers IA d'interroger le CV, les projets, les garde-fous et les compétences d'Orel FOTSO.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Orel FOTSO",
+    "email": "contact@matourdecontrole.fr",
+    "url": "https://matourdecontrole.fr/"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true
+  },
+  "resources": [
+    {
+      "uri": "cv://summary",
+      "name": "CV Summary",
+      "mimeType": "application/json",
+      "description": "Synthèse complète du profil d'Analyste Développeur (Orchestration IA, Tauri, GCP, TMA legacy)."
+    },
+    {
+      "uri": "cv://projects",
+      "name": "Featured Projects Catalog",
+      "mimeType": "application/json",
+      "description": "Catalogue des 6 projets phares (control-tower, agent-gates, agent-tracer, arthur-desktop-ai, sentinelops, skill-sage)."
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_profile",
+      "description": "Renvoie le profil, la localisation, les spécialités et le résumé professionnel d'Orel FOTSO.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_projects_list",
+      "description": "Renvoie la liste détaillée des 6 projets d'agents IA, leur architecture et leur stack technique.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filter_tag": {
+            "type": "string",
+            "description": "Tag optionnel pour filtrer les projets (ex: Rust, Python, Docker, Tauri)."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_skills",
+      "description": "Renvoie les compétences d'ingénierie (Orchestration IA, Tauri/Rust, GCP, TMA & Legacy 6 ans, WinDEV 1 an).",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_contact_info",
+      "description": "Renvoie les canaux de contact et liens d'ingénierie (Email, GitHub, LinkedIn, YouTube).",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

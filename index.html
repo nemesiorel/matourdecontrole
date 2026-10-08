@@ -8,6 +8,8 @@
 <meta name="author" content="Orel FOTSO">
 <meta name="keywords" content="Orel FOTSO, développeur, agents IA, orchestration, Tauri, Rust, React, Google Cloud, BigQuery, Grenoble">
 <link rel="canonical" href="https://matourdecontrole.fr/">
+<link rel="mcp-manifest" type="application/json" href="https://matourdecontrole.fr/mcp.json">
+<meta name="webmcp-enabled" content="true">
 <link rel="alternate" hreflang="fr" href="https://matourdecontrole.fr/">
 <link rel="alternate" hreflang="en" href="https://matourdecontrole.fr/en/">
 <link rel="alternate" hreflang="ja" href="https://matourdecontrole.fr/ja/">
@@ -548,6 +550,57 @@
   if (tSauve && themes[tSauve]) {
     appliquerTheme(tSauve);
   }
+
+  // WebMCP Engine — Moteur d'interopérabilité pour crawlers et agents IA
+  window.webMCP = {
+    version: "1.0.0",
+    name: "Orel FOTSO - WebMCP Server",
+    endpoint: "https://matourdecontrole.fr/mcp.json",
+    capabilities: { tools: true, resources: true, prompts: true },
+    tools: {
+      get_profile: function () {
+        return {
+          name: "Orel FOTSO",
+          role: "Analyste Développeur — Architecture d'agents IA & applications",
+          location: "Grenoble, France",
+          site: "https://matourdecontrole.fr/",
+          summary: "Spécialiste en orchestration d'agents IA, garde-fous mécaniques Fail-Closed, applications natives (Tauri/Rust) et 6 ans de TMA/modernisation legacy."
+        };
+      },
+      get_projects_list: function (args) {
+        var projects = [
+          { name: "La tour de contrôle", repo: "https://github.com/fotsopatrick/control-tower", desc: "Cockpit d'Agents, routeur déterministe (0.3 ms, 0 token), fallback Gemini 3.5 Flash" },
+          { name: "agent-gates", repo: "https://github.com/fotsopatrick/agent-gates", desc: "Garde-fous mécaniques bloquants pré-commit (< 1 ms), protection anti-fuite" },
+          { name: "agent-tracer", repo: "https://github.com/fotsopatrick/agent-tracer", desc: "Journal d'audit temps réel OpenTelemetry et traçabilité de jetons" },
+          { name: "arthur-desktop-ai", repo: "https://github.com/fotsopatrick/arthur-desktop-ai", desc: "Assistant de bureau natif Rust/Tauri v2 avec Ollama Qwen 2.5 et WebGL 3D" },
+          { name: "sentinelops", repo: "https://github.com/fotsopatrick/sentinelops", desc: "Agent SRE d'auto-réparation avec AWS Bedrock Claude et Strands SDK" },
+          { name: "skill-sage", repo: "https://github.com/fotsopatrick/skill-sage", desc: "Compétences modulaires YAML/Markdown et RAG Hybride" }
+        ];
+        if (args && args.filter_tag) {
+          var tag = args.filter_tag.toLowerCase();
+          return projects.filter(function (p) { return p.desc.toLowerCase().includes(tag); });
+        }
+        return projects;
+      },
+      get_skills: function () {
+        return [
+          "Orchestration d'agents IA", "Python 3.12", "Rust / Tauri v2", "React",
+          "GTK / WebKitGTK", "SQL / BigQuery", "Docker", "Google Cloud (GCP)",
+          "Sécurité applicative", "TMA & Code Legacy (6 ans)", "WinDEV Legacy (1 an)",
+          "Robots d'exploration & veille", "Services Géospatiaux & SIG", "Tests & parité", "Automatisation"
+        ];
+      },
+      get_contact_info: function () {
+        return {
+          email: "contact@matourdecontrole.fr",
+          location: "Grenoble",
+          github: "https://github.com/fotsopatrick",
+          linkedin: "https://www.linkedin.com/in/patrick-kamdem-a39a419a",
+          youtube: "https://www.youtube.com/@CodeNomiNomi"
+        };
+      }
+    }
+  };
 </script>
 </body>
 </html>
