@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orel FOTSO — Analyst-Entwickler · KI-Agenten &amp; Anwendungen</title>
+<meta name="description" content="Orel FOTSO, Analyst-Entwickler in Grenoble: Orchestrierung von KI-Agenten, Guardrails, native Anwendungen (Tauri) und Google Cloud.">
+<link rel="canonical" href="https://matourdecontrole.fr/de/">
+<link rel="alternate" hreflang="fr" href="https://matourdecontrole.fr/">
+<link rel="alternate" hreflang="en" href="https://matourdecontrole.fr/en/">
+<link rel="alternate" hreflang="ja" href="https://matourdecontrole.fr/ja/">
+<link rel="alternate" hreflang="de" href="https://matourdecontrole.fr/de/">
+<style>
+  :root{--cyan:#3fd0e0;--cyan2:#127d8c;--ink:#e9eef6;--ink2:#9fb0c4;--ink3:#6c7f95;--bord:rgba(120,170,200,.18);}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 65% 8%,#0d3a4c 0%,#061620 55%,#03080e 100%),#03080e;
+       color:var(--ink);font:16px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}
+  .lang{position:fixed;top:18px;right:22px;z-index:60}
+  .lang a{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:4px 12px;margin-left:6px;color:var(--ink2);text-decoration:none;font-size:13px;transition:.2s}
+  .lang a.actif,.lang a:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(10,22,34,.72)}
+  .page{max-width:980px;margin:0 auto;padding:90px 40px 150px}
+  header h1{font-size:42px;margin:0;color:#fff;line-height:1.12}
+  header .role{color:var(--cyan);font-size:18px;margin:12px 0 4px}
+  header .lieu{color:var(--ink2);font-size:14px}
+  .accroche{color:var(--ink2);margin:28px 0 0;max-width:720px}
+  h2{color:var(--cyan);font-size:14px;text-transform:uppercase;letter-spacing:.16em;margin:70px 0 22px;border-bottom:1px solid var(--bord);padding-bottom:10px}
+  .grille{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.grille{grid-template-columns:1fr}.page{padding:48px 20px 96px}}
+  .bloc{background:rgba(255,255,255,.03);border:1px solid var(--bord);border-radius:16px;padding:24px 26px;transition:.25s}
+  .bloc:hover{border-color:rgba(63,208,224,.45);transform:translateY(-3px)}
+  .tete{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .bloc h3{margin:0;font-size:16px;color:#fff}
+  .bloc .resume{margin:10px 0 0;color:var(--ink2);font-size:14px}
+  .plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--bord);background:transparent;color:var(--cyan);font-size:19px;cursor:pointer;display:grid;place-items:center;transition:.25s}
+  .plus.ouvert{transform:rotate(45deg)}
+  .detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s, opacity .35s, margin .3s}
+  .detail.ouvert{max-height:560px;opacity:1;margin-top:16px}
+  .detail ul{padding-left:20px;margin:6px 0 0} .detail li{margin:8px 0;font-size:13.5px}
+  .tag{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:2px 11px;font-size:12px;color:var(--ink2);margin:4px 6px 0 0}
+  ul.liste{padding-left:22px;margin:8px 0} ul.liste li{margin:11px 0}
+  .puce{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:6px 15px;font-size:13px;color:var(--ink2);margin:5px 8px 0 0}
+  .lien{color:var(--cyan);text-decoration:none;border-bottom:1px dotted var(--bord)}
+  footer{margin-top:80px;color:var(--ink3);font-size:12.5px;border-top:1px solid var(--bord);padding-top:20px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s, transform .7s}
+  .reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="lang"><a href="/">FR</a><a href="/en/">EN</a><a href="/ja/">JA</a><a href="/de/" class="actif">DE</a></div>
+<div class="page">
+  <header class="reveal">
+    <h1>Orel FOTSO</h1>
+    <div class="role">Analyst-Entwickler — Architektur von KI-Agenten &amp; Anwendungen</div>
+    <div class="lieu">Grenoble, Frankreich · matourdecontrole.fr</div>
+    <p class="accroche">
+      Ich baue Systeme, in denen <strong>mehrere KI-Agenten zusammenarbeiten</strong>, unter Kontrolle:
+      Orchestrierung, Guardrails, Nachvollziehbarkeit und Bereitstellung als <strong>leichte native Anwendungen</strong>.
+    </p>
+  </header>
+
+  <h2 class="reveal">Fähigkeiten</h2>
+  <div class="grille reveal">
+    <div class="bloc"><div class="tete"><h3>Orchestrierung von KI-Agenten</h3><button class="plus" data-cible="d1">+</button></div>
+      <p class="resume">Mehrere Agenten/Modelle arbeiten auf ein Ziel hin: Routing nach Fähigkeit, gemeinsame Aufgaben, Stopp bei menschlicher Entscheidung.</p>
+      <div class="detail" id="d1"><ul>
+        <li>Mehrere Agenten (Claude, opencode, Antigravity) auf gemeinsamen Repos, mit gemeinsamem Aufgabenbrett.</li>
+        <li>Entkoppelter Nachrichtenbus (NATS).</li>
+        <li>MCP-Server (Model Context Protocol).</li>
+        <li>Gesteuerter Ablauf: jeder Schritt validiert, Mensch in der Schleife.</li>
+      </ul><div><span class="tag">Python</span><span class="tag">NATS</span><span class="tag">MCP</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>Guardrails &amp; Governance</h3><button class="plus" data-cible="d2">+</button></div>
+      <p class="resume">Kontrollen, die mechanisch <em>ablehnen</em> (Geheimnisse, destruktive Aktionen, außerhalb des Rahmens). Protokollierung, Audit, Mensch in der Schleife.</p>
+      <div class="detail" id="d2"><ul>
+        <li>Tore, die zur Ausführung blockieren.</li>
+        <li>Governance-Protokoll jeder Agentenaktion.</li>
+        <li>Maschinenseitige Prüfungen (CSRF-Token, Origins, Whitelists).</li>
+        <li>Compliance by Design (EU AI Act).</li>
+      </ul><div><span class="tag">Sicherheit</span><span class="tag">CSRF</span><span class="tag">Audit</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>Native Anwendungen (Tauri)</h3><button class="plus" data-cible="d3">+</button></div>
+      <p class="resume">Eine Web-App <strong>ohne Neuschreiben</strong> in eine Desktop-App verwandeln: ~35 % weniger Speicher, System-WebView, plattformübergreifender Installer.</p>
+      <div class="detail" id="d3"><ul>
+        <li><strong>Rust</strong>-Hülle + <strong>React</strong>-Front, gerendert in der System-WebView.</li>
+        <li>HTTP-Plugin auf der Rust-Seite (ohne CORS), strikte CSP.</li>
+        <li>Inhalte <strong>unverändert</strong> wiederverwendet (iframe) oder nativ neu geschrieben.</li>
+        <li>Parität durch Tests bewiesen.</li>
+      </ul><div><span class="tag">Rust</span><span class="tag">Tauri v2</span><span class="tag">React</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>Daten &amp; Cloud</h3><button class="plus" data-cible="d4">+</button></div>
+      <p class="resume">Warehouse und Abfragen (BigQuery), Speicher, gehostete KI (Vertex AI), Container, kontrollierte Kosten (scale-to-zero, Budget-Warnungen).</p>
+      <div class="detail" id="d4"><ul>
+        <li>BigQuery: Tabellen, SQL, große Datenmengen.</li>
+        <li>Cloud Run: Container auf Abruf (min=0), Artifact Registry.</li>
+        <li>Vertex AI: gehostete Modelle (Gemini) per API.</li>
+        <li>FinOps: Budget-Warnungen, scale-to-zero, Guthaben.</li>
+      </ul><div><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Cloud Run</span><span class="tag">Vertex AI</span></div></div>
+    </div>
+  </div>
+
+  <h2 class="reveal">Google Cloud — nachgewiesen</h2>
+  <div class="grille reveal">
+    <div class="bloc"><div class="tete"><h3>Ein GCP-Projekt verwalten</h3><button class="plus" data-cible="g1">+</button></div>
+      <p class="resume">Ein Google-Cloud-Projekt per Kommandozeile steuern: Maschinen, Netzwerk, Identitäten, Abrechnung.</p>
+      <div class="detail" id="g1"><ul>
+        <li>Eine <strong>VM</strong> (Compute Engine) starten.</li>
+        <li>Einen Port über die <strong>VPC-Firewall</strong> öffnen (tcp 80/443).</li>
+        <li><strong>IAM</strong>, Dienste, <strong>Buckets</strong>, <strong>BigQuery</strong> lesen.</li>
+        <li><strong>Abrechnung</strong> und Guthaben verfolgen.</li>
+      </ul><div><span class="tag">gcloud</span><span class="tag">Compute</span><span class="tag">VPC</span><span class="tag">IAM</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>Eine Seite veröffentlichen, Kosten steuern</h3><button class="plus" data-cible="g2">+</button></div>
+      <p class="resume">Eine Seite auf einer GCP-VM online stellen und vorher einen Kosten-Gürtel anlegen.</p>
+      <div class="detail" id="g2"><ul>
+        <li>Eine Seite im <strong>Wurzelverzeichnis</strong> der Caddy-Site bereitstellen.</li>
+        <li>Eine <strong>Budget-Warnung</strong> (1 €) erstellen und die <code>billingbudgets</code>-API aktivieren.</li>
+        <li><strong>Scale-to-zero</strong> und Guthaben-Tracking für 0 €.</li>
+        <li>Den Dienst in einem <strong>Read-only</strong>-Container isolieren.</li>
+      </ul><div><span class="tag">Cloud Run</span><span class="tag">FinOps</span><span class="tag">Caddy</span><span class="tag">Docker</span></div></div>
+    </div>
+  </div>
+
+  <h2 class="reveal">Was ich liefern kann</h2>
+  <ul class="liste reveal">
+    <li>Eine <strong>Agenten-Plattform</strong>, die echte Aufgaben unter menschlicher Validierung ausführt.</li>
+    <li>Ein <strong>Steuerungs-Dashboard</strong> (Web und native) mit echten Daten.</li>
+    <li><strong>Wiederverwendbare interne Werkzeuge</strong> (Skills, Guardrails, Automatisierungen).</li>
+    <li>Die <strong>Migration eines Web-Produkts auf den Desktop</strong>, Parität durch Tests bewiesen.</li>
+  </ul>
+
+  <h2 class="reveal">Ausgewählte Projekte</h2>
+  <div class="grille reveal">
+    <div class="bloc"><h3>Agent Cockpit</h3><p class="resume">Agenten-Cockpit (Dashboard, Aufgaben, Aufsicht). Öffentliche Version in <span class="lien">community (Docker)</span>.</p></div>
+    <div class="bloc"><h3>DeArthur — Desktop AI</h3><p class="resume">Desktop-Assistent. Frühere öffentliche Version in <span class="lien">community</span>.</p></div>
+  </div>
+
+  <h2 class="reveal">Kompetenzen</h2>
+  <div class="reveal"><span class="puce">Agenten-Orchestrierung</span><span class="puce">Python</span><span class="puce">Rust / Tauri</span>
+    <span class="puce">React</span><span class="puce">GTK</span><span class="puce">SQL / BigQuery</span>
+    <span class="puce">Docker</span><span class="puce">Cloud (GCP)</span><span class="puce">Anwendungssicherheit</span></div>
+
+  <h2 class="reveal">Kontakt</h2>
+  <p class="reveal" style="color:var(--ink2)">contact@matourdecontrole.fr &nbsp;·&nbsp; Grenoble</p>
+  <footer class="reveal">CV — 06.10.2026. Stil „dive". Technische Details per Klick auf „+".</footer>
+</div>
+<script>
+  document.querySelectorAll(".plus").forEach(function (b) {
+    b.addEventListener("click", function () { b.classList.toggle("ouvert", document.getElementById(b.dataset.cible).classList.toggle("ouvert")); });
+  });
+  var obs = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) x.target.classList.add("vu"); }); }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function (el) { obs.observe(el); });
+</script>
+</body>
+</html>

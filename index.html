@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orel FOTSO — Analyste Développeur · Architecture d'agents IA</title>
+<meta name="description" content="Orel FOTSO, Analyste Développeur à Grenoble : orchestration d'agents IA, garde-fous, applications natives (Tauri) et Google Cloud.">
+<meta name="author" content="Orel FOTSO">
+<meta name="keywords" content="Orel FOTSO, développeur, agents IA, orchestration, Tauri, Rust, React, Google Cloud, BigQuery, Grenoble">
+<link rel="canonical" href="https://matourdecontrole.fr/">
+<link rel="alternate" hreflang="fr" href="https://matourdecontrole.fr/">
+<link rel="alternate" hreflang="en" href="https://matourdecontrole.fr/en/">
+<link rel="alternate" hreflang="ja" href="https://matourdecontrole.fr/ja/">
+<link rel="alternate" hreflang="de" href="https://matourdecontrole.fr/de/">
+<link rel="alternate" hreflang="x-default" href="https://matourdecontrole.fr/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Orel FOTSO — Analyste Développeur · Architecture d'agents IA">
+<meta property="og:description" content="Orchestration d'agents IA, garde-fous, applications natives (Tauri) et Google Cloud.">
+<meta property="og:url" content="https://matourdecontrole.fr/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://matourdecontrole.fr/#personne",
+      "name": "Orel FOTSO",
+      "alternateName": "Patrick Orel Kamdem Fotso",
+      "jobTitle": "Analyste Développeur",
+      "email": "contact@matourdecontrole.fr",
+      "url": "https://matourdecontrole.fr/",
+      "address": {"@type": "PostalAddress", "addressLocality": "Grenoble", "addressCountry": "FR"},
+      "knowsAbout": ["Orchestration d'agents IA", "Garde-fous", "Tauri", "Rust", "React", "Google Cloud", "BigQuery", "Vertex AI", "Docker"],
+      "sameAs": [
+        "https://www.linkedin.com/in/patrick-kamdem-a39a419a",
+        "https://github.com/fotsopatrick",
+        "https://www.youtube.com/@CodeNomiNomi"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://matourdecontrole.fr/#organisation",
+      "name": "Ma tour de contrôle",
+      "url": "https://matourdecontrole.fr/",
+      "logo": "https://matourdecontrole.fr/icone-512.png",
+      "email": "contact@matourdecontrole.fr",
+      "founder": {"@id": "https://matourdecontrole.fr/#personne"},
+      "address": {"@type": "PostalAddress", "addressLocality": "Grenoble", "addressCountry": "FR"}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://matourdecontrole.fr/#site",
+      "url": "https://matourdecontrole.fr/",
+      "name": "Orel FOTSO — Analyste Développeur",
+      "inLanguage": "fr",
+      "publisher": {"@id": "https://matourdecontrole.fr/#organisation"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Cockpit d'Agents",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Linux, Windows, macOS",
+      "author": {"@id": "https://matourdecontrole.fr/#personne"}
+    }
+  ]
+}
+</script>
+<style>
+  :root{--cyan:#3fd0e0;--cyan2:#127d8c;--ink:#e9eef6;--ink2:#9fb0c4;--ink3:#6c7f95;
+        --amber:#e0a63f;--green:#4fc98a;--line:rgba(120,170,200,.18);--glass:rgba(10,22,34,.72);
+        --bord:rgba(120,170,200,.18);}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 65% 8%,#0d3a4c 0%,#061620 55%,#03080e 100%),#03080e;
+       color:var(--ink);font:15px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;min-height:100vh}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  /* switcher de langue et menu vertical de thème */
+  .lang{position:fixed;top:16px;right:18px;z-index:60;display:flex;align-items:center;gap:8px}
+  .lang .lg{background:var(--glass);border:1px solid var(--line);border-radius:999px;color:var(--ink);
+            font:inherit;font-size:13px;padding:5px 12px;cursor:pointer;backdrop-filter:blur(6px)}
+  .lang .lg:hover{border-color:var(--cyan)}
+  
+  .theme-wrapper{position:relative;display:inline-block;}
+  .rond{width:26px;height:26px;border-radius:50%;border:2px solid var(--cyan);background:var(--cyan);
+        cursor:pointer;padding:0;line-height:1;color:var(--cyan);transition:transform .2s, background .3s;
+        display:grid;place-items:center;font-size:14px;}
+  .rond:hover{transform:scale(1.15)}
+  
+  .theme-menu{
+    position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(8px);
+    display:flex;flex-direction:column;gap:8px;background:rgba(10,22,34,0.95);
+    border:1px solid var(--line);padding:8px 6px;border-radius:20px;
+    opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+    backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,0.5);
+  }
+  .theme-wrapper:hover .theme-menu, .theme-menu.ouvert{
+    opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(4px);
+  }
+  .theme-option{
+    width:24px;height:24px;border-radius:50%;border:2px solid transparent;
+    background:transparent;cursor:pointer;padding:0;line-height:1;font-size:14px;
+    display:grid;place-items:center;transition:transform .2s, border-color .2s;
+  }
+  .theme-option:hover{transform:scale(1.25);border-color:#fff;}
+
+  /* barre de progression du défilement */
+  #barre{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#3fd0e0,#8be9f5);z-index:50;transition:width .1s}
+  .page{max-width:980px;margin:0 auto;padding:90px 40px 150px}
+  header h1{font-size:42px;margin:0;letter-spacing:.5px;color:var(--ink);line-height:1.12}
+  header .role{color:var(--cyan);font-size:18px;margin:12px 0 4px}
+  header .lieu{color:var(--ink2);font-size:14px}
+  .accroche{color:var(--ink2);margin:28px 0 0;max-width:700px}
+  h2{color:var(--cyan);font-size:14px;text-transform:uppercase;letter-spacing:.16em;margin:70px 0 22px;
+     border-bottom:1px solid var(--bord);padding-bottom:10px}
+  .grille{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.grille{grid-template-columns:1fr}.page{padding:48px 20px 96px}}
+  .bloc{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+        backdrop-filter:blur(6px);transition:border-color .25s, transform .25s, box-shadow .25s}
+  .bloc:hover{border-color:rgba(63,208,224,.45);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .tete{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .bloc h3{margin:0;font-size:16px;color:var(--ink)}
+  .bloc .resume{margin:10px 0 0;color:var(--ink2);font-size:14px}
+  .plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--bord);background:transparent;
+        color:var(--cyan);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;
+        transition:background .25s, transform .3s, border-color .25s}
+  .plus:hover{background:rgba(63,208,224,.12);border-color:var(--cyan)}
+  .plus.ouvert{transform:rotate(45deg)}
+  .detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease, opacity .35s ease, margin .3s}
+  .detail.ouvert{max-height:560px;opacity:1;margin-top:16px}
+  .detail ul{padding-left:20px;margin:6px 0 0} .detail li{margin:8px 0;font-size:13.5px}
+  .tag{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:2px 11px;font-size:12px;color:var(--ink2);margin:4px 6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  ul.liste{padding-left:22px;margin:8px 0} ul.liste li{margin:11px 0}
+  .puce{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:6px 15px;font-size:13px;color:var(--ink2);margin:5px 8px 0 0}
+  .lien{color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--bord);transition:all .2s;font-weight:500}
+  .lien:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:underline}
+  footer{margin-top:80px;color:var(--ink3);font-size:12.5px;border-top:1px solid var(--bord);padding-top:20px}
+  /* EFFETS au défilement (descendre / remonter) */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.vu{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div id="barre"></div>
+<div class="lang">
+  <div class="theme-wrapper" id="themeWrapper">
+    <button class="rond" id="rond" title="Sélecteur de thème" aria-label="Thème">●</button>
+    <div class="theme-menu" id="themeMenu">
+      <button class="theme-option" data-theme="obsidian" style="color:#38bdf8;" title="Obsidian / Cyan (Sombre)">●</button>
+      <button class="theme-option" data-theme="light" style="color:#0284c7;" title="Dive / Clair (Light)">●</button>
+      <button class="theme-option" data-theme="emerald" style="color:#34d399;" title="Émeraude / Nature">●</button>
+      <button class="theme-option" data-theme="cyberpunk" style="color:#c084fc;" title="Cyberpunk / Violet">●</button>
+    </div>
+  </div>
+  <select class="lg" aria-label="Langue" onchange="location.href=this.value">
+    <option value="/" selected>FR</option>
+    <option value="/en/">EN</option>
+    <option value="/ja/">JA</option>
+    <option value="/de/">DE</option>
+  </select>
+</div>
+<div class="page">
+  <header class="reveal">
+    <h1>Orel FOTSO</h1>
+    <div class="role">Analyste Développeur — Architecture d'agents IA &amp; applications</div>
+    <div class="lieu">Grenoble, France · matourdecontrole.fr</div>
+    <p class="accroche">
+      Je construis des systèmes où <strong>plusieurs agents IA travaillent ensemble</strong>, sous contrôle :
+      orchestration, garde-fous, traçabilité, et livraison en applications <strong>natives légères</strong>.
+    </p>
+  </header>
+
+  <h2 class="reveal">Savoir-faire</h2>
+  <div class="grille reveal">
+    <div class="bloc">
+      <div class="tete"><h3>Orchestration d'agents IA</h3>
+        <button class="plus" data-cible="d1" aria-label="Détail">+</button></div>
+      <p class="resume">Plusieurs agents/modèles coopèrent sur un but : routage par compétence, tâches partagées, arrêt sur décision humaine.</p>
+      <div class="detail" id="d1">
+        <p style="color:var(--ink2);margin:0">Techniquement :</p>
+        <ul>
+          <li>Plusieurs agents (Claude, opencode, Antigravity) sur des dépôts partagés, avec un carnet de tâches commun.</li>
+          <li>Bus de messages découplé (NATS) entre agents.</li>
+          <li>Serveur MCP (Model Context Protocol) exposant les outils de la maison aux modèles.</li>
+          <li>Circuit gouverné : chaque étape validée, humain dans la boucle sur les gestes sensibles.</li>
+        </ul>
+        <div><span class="tag">Python</span><span class="tag">NATS</span><span class="tag">MCP</span><span class="tag">Webhooks</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete"><h3>Garde-fous &amp; gouvernance</h3>
+        <button class="plus" data-cible="d2" aria-label="Détail">+</button></div>
+      <p class="resume">Contrôles qui <em>refusent</em> mécaniquement (secrets, gestes destructeurs, hors-périmètre). Journalisation, audit, humain dans la boucle.</p>
+      <div class="detail" id="d2">
+        <p style="color:var(--ink2);margin:0">Techniquement :</p>
+        <ul>
+          <li>Portes qui bloquent à l'exécution : secrets, commandes destructrices, machines non autorisées.</li>
+          <li>Journal de gouvernance de chaque action d'agent (qui, quoi, quand, résultat).</li>
+          <li>Vérifications côté machine (jetons CSRF, origines, whitelists) plutôt que des consignes textuelles.</li>
+          <li>Conformité par conception (traçabilité, contrôle, AI Act).</li>
+        </ul>
+        <div><span class="tag">Sécurité</span><span class="tag">CSRF</span><span class="tag">Audit</span><span class="tag">RBAC</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete"><h3>Applications natives (Tauri)</h3>
+        <button class="plus" data-cible="d3" aria-label="Détail">+</button></div>
+      <p class="resume">Transformer une application web en application de bureau <strong>sans la réécrire</strong> : ~35 % de mémoire en moins, WebView système, installeur multiplateforme.</p>
+      <div class="detail" id="d3">
+        <p style="color:var(--ink2);margin:0">Techniquement :</p>
+        <ul>
+          <li>Coque <strong>Rust</strong> + front <strong>React</strong>, rendu par le WebView système (WebKitGTK / WebView2 / WKWebView).</li>
+          <li>Plugin HTTP côté Rust (requêtes sans CORS), CSP stricte, capacités limitées.</li>
+          <li>Contenu repris <strong>tel quel</strong> (iframe) ou réécrit en composants natifs pour la vitesse.</li>
+          <li>Parité prouvée par tests, couverture séparée ; installeur deb/AppImage/msi.</li>
+        </ul>
+        <div><span class="tag">Rust</span><span class="tag">Tauri v2</span><span class="tag">React</span><span class="tag">WebKitGTK</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete"><h3>Data &amp; Cloud</h3>
+        <button class="plus" data-cible="d4" aria-label="Détail">+</button></div>
+      <p class="resume">Entrepôts et requêtes (BigQuery), stockage, IA hébergée (Vertex AI), services conteneurisés, coûts maîtrisés (scale-to-zero, alertes budget).</p>
+      <div class="detail" id="d4">
+        <p style="color:var(--ink2);margin:0">Techniquement :</p>
+        <ul>
+          <li>BigQuery : tables, SQL, exploration de gros volumes.</li>
+          <li>Cloud Run : conteneurs à la demande (min=0), Artifact Registry pour les images.</li>
+          <li>Vertex AI : modèles hébergés (Gemini) via API.</li>
+          <li>FinOps : alertes budget, scale-to-zero, suivi des crédits.</li>
+        </ul>
+        <div><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Cloud Run</span><span class="tag">Vertex AI</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="reveal">Google Cloud — démontré</h2>
+  <div class="grille reveal">
+    <div class="bloc">
+      <div class="tete"><h3>Administrer un projet GCP</h3>
+        <button class="plus" data-cible="g1" aria-label="Détail">+</button></div>
+      <p class="resume">Piloter un projet Google Cloud en ligne de commande : machines, réseau, identités, facturation.</p>
+      <div class="detail" id="g1">
+        <ul>
+          <li>Démarrer une <strong>VM</strong> (Compute Engine) et la remettre en service.</li>
+          <li>Ouvrir un port via le <strong>pare-feu VPC</strong> (règle ingress tcp 80/443).</li>
+          <li>Lire l'<strong>IAM</strong>, les <strong>services activés</strong>, les <strong>buckets</strong>, <strong>BigQuery</strong>.</li>
+          <li>Suivre la <strong>facturation</strong> et les crédits.</li>
+        </ul>
+        <div><span class="tag">gcloud</span><span class="tag">Compute</span><span class="tag">VPC</span><span class="tag">IAM</span></div>
+      </div>
+    </div>
+    <div class="bloc">
+      <div class="tete"><h3>Publier un site, maîtriser les coûts</h3>
+        <button class="plus" data-cible="g2" aria-label="Détail">+</button></div>
+      <p class="resume">Mettre une page en ligne sur une VM GCP, et poser un garde-fou de coût avant de dépenser.</p>
+      <div class="detail" id="g2">
+        <ul>
+          <li>Déployer une page à la <strong>racine</strong> de la vitrine servie par Caddy.</li>
+          <li>Créer une <strong>alerte budget</strong> (1 €) et activer l'API <code>billingbudgets</code>.</li>
+          <li>Principe <strong>scale-to-zero</strong> et suivi des crédits pour rester à 0 €.</li>
+          <li>Isoler le service (conteneur en <strong>lecture seule</strong>, sans écriture).</li>
+        </ul>
+        <div><span class="tag">Cloud Run</span><span class="tag">FinOps</span><span class="tag">Caddy</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="reveal">Ce que je sais livrer</h2>
+  <ul class="liste reveal">
+    <li>Une <strong>plateforme d'agents</strong> qui exécute des tâches réelles sous validation humaine.</li>
+    <li>Un <strong>tableau de bord de pilotage</strong> (web et bureau natif) branché sur des données réelles.</li>
+    <li>Des <strong>outils internes réutilisables</strong> (compétences, garde-fous, automatisations).</li>
+    <li>La <strong>migration d'un produit web vers le bureau</strong>, avec parité vérifiée par tests.</li>
+  </ul>
+
+  <h2 class="reveal">Projets mis en avant</h2>
+  <p class="doux reveal" style="margin-bottom:12px; font-style:italic; color:var(--ink2);">
+    📌 Note : Il s'agit de dépôts publics de démonstration et d'aperçu qui ne contiennent pas l'intégralité des dernières mises à jour, gardes-fous d'entreprise et bancs de tests privés de la tour.
+  </p>
+  <div class="grille reveal">
+    <div class="bloc">
+      <div class="tete">
+        <h3>La tour de contrôle — Cockpit d'Agents</h3>
+        <button class="plus" data-cible="p1" aria-label="Détail">+</button>
+      </div>
+      <p class="resume">Mon projet phare : une <strong>tour de contrôle pour agents IA</strong> (tableau de bord, tâches, supervision, gouvernance). Le « Cockpit d'Agents ». <a class="lien" href="https://github.com/fotsopatrick/control-tower" target="_blank" rel="noopener">github.com/fotsopatrick/control-tower</a></p>
+      <div class="detail" id="p1">
+        <p style="color:var(--ink2);margin:0">Technologies &amp; Architecture :</p>
+        <ul>
+          <li>Routeur déterministe en code pur (0.3 ms, 0 token LLM sur circuits connus).</li>
+          <li>Fallback Gemini 3.5 Flash via Google GenAI SDK sur requêtes inédites.</li>
+          <li>Observabilité en temps réel (<code>/metrics</code>) &amp; Auto-audit CI/CD par <code>audit_sgrm_hackathon.py</code>.</li>
+        </ul>
+        <div><span class="tag">Python 3.12</span><span class="tag">FastAPI</span><span class="tag">Google Cloud Run</span><span class="tag">Gemini 3.5 Flash</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete">
+        <h3>agent-gates — les garde-fous</h3>
+        <button class="plus" data-cible="p2" aria-label="Détail">+</button>
+      </div>
+      <p class="resume">Des <strong>portes qui refusent mécaniquement</strong> : secrets, gestes destructeurs, hors-périmètre. La sécurité par le code, pas par la consigne. <a class="lien" href="https://github.com/fotsopatrick/agent-gates" target="_blank" rel="noopener">github.com/fotsopatrick/agent-gates</a></p>
+      <div class="detail" id="p2">
+        <p style="color:var(--ink2);margin:0">Technologies &amp; Architecture :</p>
+        <ul>
+          <li>Portes d'exécution mécaniques bloquantes pré-commit (< 1 ms).</li>
+          <li>Isolation des secrets, filtrage RBAC et protection anti-fuite.</li>
+          <li>Architecture Fail-Closed certifiée alignée EU AI Act et NIST RMF.</li>
+        </ul>
+        <div><span class="tag">Python</span><span class="tag">Fernet Crypto</span><span class="tag">System C Guardrails</span><span class="tag">Bash</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete">
+        <h3>agent-tracer — observabilité</h3>
+        <button class="plus" data-cible="p3" aria-label="Détail">+</button>
+      </div>
+      <p class="resume">La <strong>traçabilité</strong> de chaque action d'agent (qui, quoi, quand, résultat) — audit et gouvernance en direct. <a class="lien" href="https://github.com/fotsopatrick/agent-tracer" target="_blank" rel="noopener">github.com/fotsopatrick/agent-tracer</a></p>
+      <div class="detail" id="p3">
+        <p style="color:var(--ink2);margin:0">Technologies &amp; Architecture :</p>
+        <ul>
+          <li>Journal d'audit temps réel OpenTelemetry pour flottes multi-agents.</li>
+          <li>Suivi granulaire des jetons, latences et appels d'outils (Tool Calling).</li>
+          <li>Visualisation synthétique et traçabilité cryptographique.</li>
+        </ul>
+        <div><span class="tag">OpenTelemetry</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">JSON-LD</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete">
+        <h3>arthur-desktop-ai — Desktop AI</h3>
+        <button class="plus" data-cible="p4" aria-label="Détail">+</button>
+      </div>
+      <p class="resume">Un <strong>assistant de bureau</strong> natif : l'IA hors du navigateur, dans une fenêtre. <a class="lien" href="https://github.com/fotsopatrick/arthur-desktop-ai" target="_blank" rel="noopener">github.com/fotsopatrick/arthur-desktop-ai</a></p>
+      <div class="detail" id="p4">
+        <p style="color:var(--ink2);margin:0">Technologies &amp; Architecture :</p>
+        <ul>
+          <li>Application de bureau native multiplateforme (Windows, Linux, macOS).</li>
+          <li>Coque Rust ultra-légère (~35% de RAM en moins) avec WebView système.</li>
+          <li>Raccordement local avec Qwen 2.5 / Ollama et vision 3D WebGL / Three.js.</li>
+        </ul>
+        <div><span class="tag">Rust</span><span class="tag">Tauri v2</span><span class="tag">React</span><span class="tag">Ollama</span><span class="tag">WebKitGTK</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete">
+        <h3>sentinelops — gouvernance</h3>
+        <button class="plus" data-cible="p5" aria-label="Détail">+</button>
+      </div>
+      <p class="resume">La <strong>gouvernance opérationnelle</strong> des agents : politiques, contrôles, conformité. <a class="lien" href="https://github.com/fotsopatrick/sentinelops" target="_blank" rel="noopener">github.com/fotsopatrick/sentinelops</a></p>
+      <div class="detail" id="p5">
+        <p style="color:var(--ink2);margin:0">Technologies &amp; Architecture :</p>
+        <ul>
+          <li>Agent SRE autonome avec matrice de décision graduée (AUTO-FIX, ESCALATE, NEVER DO).</li>
+          <li>Supervision pro-active d'infrastructures cloud et auto-réparation.</li>
+          <li>Intégration native AWS Bedrock (Claude) et Strands Agents SDK.</li>
+        </ul>
+        <div><span class="tag">AWS Bedrock</span><span class="tag">Claude</span><span class="tag">Strands SDK</span><span class="tag">Python</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+
+    <div class="bloc">
+      <div class="tete">
+        <h3>skill-sage — compétences</h3>
+        <button class="plus" data-cible="p6" aria-label="Détail">+</button>
+      </div>
+      <p class="resume">Des <strong>compétences réutilisables</strong> que les agents activent à la demande, au lieu de tout redire. <a class="lien" href="https://github.com/fotsopatrick/skill-sage" target="_blank" rel="noopener">github.com/fotsopatrick/skill-sage</a></p>
+      <div class="detail" id="p6">
+        <p style="color:var(--ink2);margin:0">Technologies &amp; Architecture :</p>
+        <ul>
+          <li>Système de compétences modulaires avec en-têtes YAML et instructions Markdown.</li>
+          <li>Intégration au RAG Hybride (recherche par mots exacts + vecteurs de sens).</li>
+          <li>Chargement dynamique par la flotte d'agents pour réduire la taille des prompts.</li>
+        </ul>
+        <div><span class="tag">Markdown</span><span class="tag">YAML</span><span class="tag">RAG Hybride</span><span class="tag">Python</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="reveal">Compétences</h2>
+  <div class="reveal" style="margin-top:4px">
+    <span class="puce">Orchestration d'agents</span><span class="puce">Python</span><span class="puce">Rust / Tauri</span>
+    <span class="puce">React</span><span class="puce">GTK</span><span class="puce">SQL / BigQuery</span>
+    <span class="puce">Docker</span><span class="puce">Cloud (GCP)</span><span class="puce">Sécurité applicative</span>
+    <span class="puce">Tests &amp; parité</span><span class="puce">Automatisation</span>
+  </div>
+
+  <h2 class="reveal">Liens</h2>
+  <div class="grille reveal">
+    <div class="bloc">
+      <h3>GitHub</h3>
+      <p class="resume" style="display:flex;flex-direction:column;gap:6px">
+        <a class="lien" href="https://github.com/fotsopatrick" target="_blank" rel="noopener me">github.com/fotsopatrick</a>
+        <a class="lien" href="https://github.com/fotsopatrick/control-tower" target="_blank" rel="noopener">github.com/fotsopatrick/control-tower</a>
+        <a class="lien" href="https://github.com/fotsopatrick/agent-tracer" target="_blank" rel="noopener">github.com/fotsopatrick/agent-tracer</a>
+        <a class="lien" href="https://github.com/fotsopatrick/agent-gates" target="_blank" rel="noopener">github.com/fotsopatrick/agent-gates</a>
+        <a class="lien" href="https://github.com/fotsopatrick/sentinelops" target="_blank" rel="noopener">github.com/fotsopatrick/sentinelops</a>
+        <a class="lien" href="https://github.com/fotsopatrick/arthur-desktop-ai" target="_blank" rel="noopener">github.com/fotsopatrick/arthur-desktop-ai</a>
+      </p>
+    </div>
+    <div class="bloc">
+      <h3>La vitrine &amp; les sous-domaines</h3>
+      <p class="resume" style="display:flex;flex-direction:column;gap:6px">
+        <a class="lien" href="https://matourdecontrole.fr/articles" target="_blank" rel="noopener">matourdecontrole.fr/articles</a>
+        <a class="lien" href="https://matourdecontrole.fr/etude-cockpit" target="_blank" rel="noopener">matourdecontrole.fr/etude-cockpit</a>
+        <a class="lien" href="https://matourdecontrole.fr/etude-alice" target="_blank" rel="noopener">matourdecontrole.fr/etude-alice</a>
+        <a class="lien" href="https://robots.matourdecontrole.fr" target="_blank" rel="noopener">robots.matourdecontrole.fr</a>
+        <a class="lien" href="https://geo.matourdecontrole.fr" target="_blank" rel="noopener">geo.matourdecontrole.fr</a>
+        <a class="lien" href="https://www.linkedin.com/in/patrick-kamdem-a39a419a" target="_blank" rel="noopener">linkedin.com/in/patrick-kamdem</a>
+        <a class="lien" href="https://www.youtube.com/@CodeNomiNomi" target="_blank" rel="noopener">youtube.com/@CodeNomiNomi</a>
+      </p>
+    </div>
+  </div>
+
+  <h2 class="reveal">Contact</h2>
+  <p class="reveal" style="color:var(--ink2)">contact@matourdecontrole.fr &nbsp;·&nbsp; Grenoble</p>
+
+  <footer class="reveal">CV — 06/10/2026. Style « dive ». Détails techniques au clic sur « + ». Effets d'apparition au défilement.</footer>
+</div>
+<script>
+  // boutons + (détail technique)
+  document.querySelectorAll(".plus").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = document.getElementById(b.dataset.cible);
+      b.classList.toggle("ouvert", d.classList.toggle("ouvert"));
+    });
+  });
+  // apparition au défilement (descendre / remonter)
+  var obs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("vu"); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function (el) { obs.observe(el); });
+  // barre de progression
+  window.addEventListener("scroll", function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById("barre").style.width = (h > 0 ? (window.scrollY / h * 100) : 0) + "%";
+  });
+
+  // Gestion du thème vitrine
+  var themes = {
+    obsidian: {
+      "--cyan": "#3fd0e0",
+      "--cyan2": "#127d8c",
+      "--ink": "#e9eef6",
+      "--ink2": "#9fb0c4",
+      "--ink3": "#6c7f95",
+      "--amber": "#e0a63f",
+      "--green": "#4fc98a",
+      "--line": "rgba(120,170,200,.18)",
+      "--glass": "rgba(10,22,34,.72)",
+      "--bord": "rgba(120,170,200,.18)",
+      "bg": "radial-gradient(1200px 600px at 65% 8%,#0d3a4c 0%,#061620 55%,#03080e 100%),#03080e"
+    },
+    light: {
+      "--cyan": "#0284c7",
+      "--cyan2": "#0369a1",
+      "--ink": "#0f172a",
+      "--ink2": "#334155",
+      "--ink3": "#64748b",
+      "--amber": "#d97706",
+      "--green": "#16a34a",
+      "--line": "rgba(15,23,42,.12)",
+      "--glass": "rgba(255,255,255,.88)",
+      "--bord": "rgba(15,23,42,.15)",
+      "bg": "radial-gradient(1200px 600px at 65% 8%,#e0f2fe 0%,#f1f5f9 55%,#f8fafc 100%),#f8fafc"
+    },
+    emerald: {
+      "--cyan": "#34d399",
+      "--cyan2": "#059669",
+      "--ink": "#ecfdf5",
+      "--ink2": "#a7f3d0",
+      "--ink3": "#6ee7b7",
+      "--amber": "#f59e0b",
+      "--green": "#10b981",
+      "--line": "rgba(52,211,153,.18)",
+      "--glass": "rgba(6,30,22,.78)",
+      "--bord": "rgba(52,211,153,.2)",
+      "bg": "radial-gradient(1200px 600px at 65% 8%,#064e3b 0%,#022c22 55%,#011710 100%),#011710"
+    },
+    cyberpunk: {
+      "--cyan": "#c084fc",
+      "--cyan2": "#7e22ce",
+      "--ink": "#fbfbfe",
+      "--ink2": "#d8b4fe",
+      "--ink3": "#a855f7",
+      "--amber": "#fbbf24",
+      "--green": "#34d399",
+      "--line": "rgba(192,132,252,.22)",
+      "--glass": "rgba(24,12,38,.82)",
+      "--bord": "rgba(192,132,252,.25)",
+      "bg": "radial-gradient(1200px 600px at 65% 8%,#3b0764 0%,#180828 55%,#0b0314 100%),#0b0314"
+    }
+  };
+
+  function appliquerTheme(nomTheme) {
+    var config = themes[nomTheme] || themes.obsidian;
+    var root = document.documentElement;
+    for (var prop in config) {
+      if (prop === "bg") {
+        document.body.style.background = config[prop];
+      } else {
+        root.style.setProperty(prop, config[prop]);
+      }
+    }
+    var mainBtn = document.getElementById("rond");
+    if (mainBtn) {
+      mainBtn.style.borderColor = config["--cyan"];
+      mainBtn.style.color = config["--cyan"];
+    }
+    localStorage.setItem("theme_vitrine", nomTheme);
+    var menu = document.getElementById("themeMenu");
+    if (menu) { menu.classList.remove("ouvert"); }
+  }
+
+  document.querySelectorAll(".theme-option").forEach(function (opt) {
+    opt.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var t = opt.getAttribute("data-theme");
+      appliquerTheme(t);
+    });
+  });
+
+  var rondMain = document.getElementById("rond");
+  var themeMenu = document.getElementById("themeMenu");
+  if (rondMain && themeMenu) {
+    rondMain.addEventListener("click", function (e) {
+      e.stopPropagation();
+      themeMenu.classList.toggle("ouvert");
+    });
+    document.addEventListener("click", function () {
+      themeMenu.classList.remove("ouvert");
+    });
+  }
+
+  var tSauve = localStorage.getItem("theme_vitrine");
+  if (tSauve && themes[tSauve]) {
+    appliquerTheme(tSauve);
+  }
+</script>
+</body>
+</html>

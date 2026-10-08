@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orel FOTSO — アナリスト開発者 · AIエージェント設計</title>
+<link rel="alternate" hreflang="fr" href="https://matourdecontrole.fr/">
+<link rel="alternate" hreflang="en" href="https://matourdecontrole.fr/en/">
+<link rel="alternate" hreflang="ja" href="https://matourdecontrole.fr/ja/">
+<link rel="alternate" hreflang="de" href="https://matourdecontrole.fr/de/">
+<style>
+  :root{--cyan:#3fd0e0;--cyan2:#127d8c;--ink:#e9eef6;--ink2:#9fb0c4;--ink3:#6c7f95;--bord:rgba(120,170,200,.18);}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 65% 8%,#0d3a4c 0%,#061620 55%,#03080e 100%),#03080e;
+       color:var(--ink);font:16px/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}
+  .lang{position:fixed;top:18px;right:22px;z-index:60}
+  .lang a{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:4px 12px;margin-left:6px;
+          color:var(--ink2);text-decoration:none;font-size:13px;transition:.2s}
+  .lang a.actif,.lang a:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(10,22,34,.72)}
+  .page{max-width:980px;margin:0 auto;padding:90px 40px 150px}
+  header h1{font-size:42px;margin:0;color:#fff;line-height:1.12}
+  header .role{color:var(--cyan);font-size:18px;margin:12px 0 4px}
+  header .lieu{color:var(--ink2);font-size:14px}
+  .accroche{color:var(--ink2);margin:28px 0 0;max-width:720px}
+  h2{color:var(--cyan);font-size:14px;text-transform:uppercase;letter-spacing:.16em;margin:70px 0 22px;
+     border-bottom:1px solid var(--bord);padding-bottom:10px}
+  .grille{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.grille{grid-template-columns:1fr}.page{padding:48px 20px 96px}}
+  .bloc{background:rgba(255,255,255,.03);border:1px solid var(--bord);border-radius:16px;padding:24px 26px;transition:.25s}
+  .bloc:hover{border-color:rgba(63,208,224,.45);transform:translateY(-3px)}
+  .tete{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .bloc h3{margin:0;font-size:16px;color:#fff}
+  .bloc .resume{margin:10px 0 0;color:var(--ink2);font-size:14px}
+  .plus{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--bord);background:transparent;
+        color:var(--cyan);font-size:19px;cursor:pointer;display:grid;place-items:center;transition:.25s}
+  .plus.ouvert{transform:rotate(45deg)}
+  .detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s, opacity .35s, margin .3s}
+  .detail.ouvert{max-height:560px;opacity:1;margin-top:16px}
+  .detail ul{padding-left:20px;margin:6px 0 0} .detail li{margin:8px 0;font-size:13.5px}
+  .tag{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:2px 11px;font-size:12px;color:var(--ink2);margin:4px 6px 0 0}
+  ul.liste{padding-left:22px;margin:8px 0} ul.liste li{margin:11px 0}
+  .puce{display:inline-block;border:1px solid var(--bord);border-radius:999px;padding:6px 15px;font-size:13px;color:var(--ink2);margin:5px 8px 0 0}
+  .lien{color:var(--cyan);text-decoration:none;border-bottom:1px dotted var(--bord)}
+  footer{margin-top:80px;color:var(--ink3);font-size:12.5px;border-top:1px solid var(--bord);padding-top:20px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s, transform .7s}
+  .reveal.vu{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="lang"><a href="/">FR</a><a href="/en/">EN</a><a href="/ja/" class="actif">JA</a><a href="/de/">DE</a></div>
+<div class="page">
+  <header class="reveal">
+    <h1>Orel FOTSO</h1>
+    <div class="role">アナリスト開発者 — AIエージェント設計とアプリケーション</div>
+    <div class="lieu">フランス・グルノーブル · matourdecontrole.fr</div>
+    <p class="accroche">
+      <strong>複数のAIエージェントが協調して働く</strong>システムを、統制のもとで構築します：
+      オーケストレーション、ガードレール、追跡可能性、そして<strong>軽量なネイティブアプリ</strong>としての提供。
+    </p>
+  </header>
+
+  <h2 class="reveal">スキル</h2>
+  <div class="grille reveal">
+    <div class="bloc"><div class="tete"><h3>AIエージェントのオーケストレーション</h3><button class="plus" data-cible="d1">+</button></div>
+      <p class="resume">複数のエージェント／モデルが一つの目標に向けて協調：スキルに応じたルーティング、共有タスク、人の判断で停止。</p>
+      <div class="detail" id="d1"><ul>
+        <li>複数エージェント（Claude、opencode、Antigravity）が共有リポジトリ上で、共通のタスクボードを使う。</li>
+        <li>エージェント間のメッセージバス（NATS）。</li>
+        <li>MCPサーバー（Model Context Protocol）でツールをモデルに公開。</li>
+        <li>統制された回路：各段階を検証、重要な操作は人が介在。</li>
+      </ul><div><span class="tag">Python</span><span class="tag">NATS</span><span class="tag">MCP</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>ガードレールと統制</h3><button class="plus" data-cible="d2">+</button></div>
+      <p class="resume">機械的に<em>拒否</em>する制御（秘密情報、破壊的動作、範囲外）。ログ、監査、人の介在。</p>
+      <div class="detail" id="d2"><ul>
+        <li>実行時に遮断するゲート：秘密情報、破壊的コマンド、未許可のマシン。</li>
+        <li>エージェントの全操作の統制ログ（誰が、何を、いつ、結果）。</li>
+        <li>文言ではなく機械側の検査（CSRFトークン、オリジン、許可リスト）。</li>
+        <li>設計によるコンプライアンス（追跡・統制・EU AI法）。</li>
+      </ul><div><span class="tag">セキュリティ</span><span class="tag">CSRF</span><span class="tag">監査</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>ネイティブアプリ（Tauri）</h3><button class="plus" data-cible="d3">+</button></div>
+      <p class="resume">Webアプリを<strong>書き直さず</strong>デスクトップ化：メモリ約35％削減、システムWebView、マルチプラットフォーム。</p>
+      <div class="detail" id="d3"><ul>
+        <li><strong>Rust</strong>の土台＋<strong>React</strong>の画面、システムWebViewで描画（WebKitGTK 等）。</li>
+        <li>Rust側のHTTPプラグイン（CORS不要）、厳格なCSP、限定された権限。</li>
+        <li>内容は<strong>そのまま</strong>再利用（iframe）またはネイティブ部品に書き直し。</li>
+        <li>テストで同等性を証明、カバレッジは別管理、deb/AppImage/msi。</li>
+      </ul><div><span class="tag">Rust</span><span class="tag">Tauri v2</span><span class="tag">React</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>データとクラウド</h3><button class="plus" data-cible="d4">+</button></div>
+      <p class="resume">データウェアハウスとクエリ（BigQuery）、ストレージ、ホスト型AI（Vertex AI）、コンテナ、コスト管理（scale-to-zero、予算アラート）。</p>
+      <div class="detail" id="d4"><ul>
+        <li>BigQuery：テーブル、SQL、大規模データの探索。</li>
+        <li>Cloud Run：オンデマンドのコンテナ（min=0）、Artifact Registry。</li>
+        <li>Vertex AI：ホスト型モデル（Gemini）をAPIで利用。</li>
+        <li>FinOps：予算アラート、scale-to-zero、クレジット管理。</li>
+      </ul><div><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Cloud Run</span><span class="tag">Vertex AI</span></div></div>
+    </div>
+  </div>
+
+  <h2 class="reveal">Google Cloud — 実証済み</h2>
+  <div class="grille reveal">
+    <div class="bloc"><div class="tete"><h3>GCPプロジェクトの運用</h3><button class="plus" data-cible="g1">+</button></div>
+      <p class="resume">コマンドラインで Google Cloud プロジェクトを運用：マシン、ネットワーク、ID、請求。</p>
+      <div class="detail" id="g1"><ul>
+        <li><strong>VM</strong>（Compute Engine）を起動し、復旧させる。</li>
+        <li><strong>VPCファイアウォール</strong>でポートを開放（ingress tcp 80/443）。</li>
+        <li><strong>IAM</strong>、有効なサービス、<strong>バケット</strong>、<strong>BigQuery</strong> を読む。</li>
+        <li><strong>請求</strong>とクレジットを追跡。</li>
+      </ul><div><span class="tag">gcloud</span><span class="tag">Compute</span><span class="tag">VPC</span><span class="tag">IAM</span></div></div>
+    </div>
+    <div class="bloc"><div class="tete"><h3>サイト公開とコスト管理</h3><button class="plus" data-cible="g2">+</button></div>
+      <p class="resume">GCPのVMにページを公開し、支出前にコストのガードレールを設置。</p>
+      <div class="detail" id="g2"><ul>
+        <li>Caddy配信サイトの<strong>ルート</strong>にページを配置。</li>
+        <li><strong>予算アラート</strong>（1€）を作成し、<code>billingbudgets</code> APIを有効化。</li>
+        <li>0€を保つための<strong>scale-to-zero</strong>とクレジット管理。</li>
+        <li>サービスを<strong>読み取り専用</strong>コンテナで隔離。</li>
+      </ul><div><span class="tag">Cloud Run</span><span class="tag">FinOps</span><span class="tag">Caddy</span><span class="tag">Docker</span></div></div>
+    </div>
+  </div>
+
+  <h2 class="reveal">提供できるもの</h2>
+  <ul class="liste reveal">
+    <li>人の検証のもとで実タスクを実行する<strong>エージェント基盤</strong>。</li>
+    <li>実データに接続した<strong>統制ダッシュボード</strong>（Webとネイティブ）。</li>
+    <li><strong>再利用可能な社内ツール</strong>（スキル、ガードレール、自動化）。</li>
+    <li><strong>Web製品のデスクトップ移行</strong>、テストで同等性を証明。</li>
+  </ul>
+
+  <h2 class="reveal">主なプロジェクト</h2>
+  <div class="grille reveal">
+    <div class="bloc"><h3>Agent Cockpit</h3><p class="resume">エージェント用コックピット（ダッシュボード、タスク、監督）。公開版は <span class="lien">community（Docker）</span>。</p></div>
+    <div class="bloc"><h3>DeArthur — Desktop AI</h3><p class="resume">デスクトップアシスタント。旧公開版は <span class="lien">community</span>。</p></div>
+  </div>
+
+  <h2 class="reveal">スキルタグ</h2>
+  <div class="reveal"><span class="puce">エージェント編成</span><span class="puce">Python</span><span class="puce">Rust / Tauri</span>
+    <span class="puce">React</span><span class="puce">GTK</span><span class="puce">SQL / BigQuery</span>
+    <span class="puce">Docker</span><span class="puce">Cloud (GCP)</span><span class="puce">アプリセキュリティ</span></div>
+
+  <h2 class="reveal">連絡先</h2>
+  <p class="reveal" style="color:var(--ink2)">contact@matourdecontrole.fr &nbsp;·&nbsp; グルノーブル</p>
+  <footer class="reveal">CV — 2026-10-06. 「dive」スタイル。技術詳細は「+」をクリック。</footer>
+</div>
+<script>
+  document.querySelectorAll(".plus").forEach(function (b) {
+    b.addEventListener("click", function () { b.classList.toggle("ouvert", document.getElementById(b.dataset.cible).classList.toggle("ouvert")); });
+  });
+  var obs = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) x.target.classList.add("vu"); }); }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function (el) { obs.observe(el); });
+</script>
+</body>
+</html>
