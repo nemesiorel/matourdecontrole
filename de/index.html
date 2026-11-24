@@ -46,7 +46,7 @@
 </style>
 </head>
 <body>
-<div class="lang"><a href="/">FR</a><a href="/en/">EN</a><a href="/ja/">JA</a><a href="/de/" class="actif">DE</a></div>
+<div class="lang"><button id="btnMusiqueCv" type="button" style="background:rgba(10,22,34,.72);border:1px solid rgba(120,170,200,.18);border-radius:999px;color:#e9eef6;font:inherit;font-size:12px;padding:3px 10px;cursor:pointer">🎵 Musik</button><a href="/">FR</a><a href="/en/">EN</a><a href="/ja/">JA</a><a href="/de/" class="actif">DE</a></div>
 <div class="page">
   <header class="reveal">
     <h1>Orel FOTSO</h1>
@@ -149,6 +149,17 @@
   });
   var obs = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) x.target.classList.add("vu"); }); }, { threshold: 0.15 });
   document.querySelectorAll(".reveal").forEach(function (el) { obs.observe(el); });
+  (function () {
+    var btn = document.getElementById("btnMusiqueCv"), box = null;
+    if (btn) btn.addEventListener("click", function () {
+      if (!box) {
+        box = document.createElement("div");
+        box.style.cssText = "position:fixed;bottom:16px;right:18px;width:280px;height:158px;z-index:70;border-radius:12px;overflow:hidden;background:#03080e";
+        box.innerHTML = '<iframe width="280" height="158" src="https://www.youtube-nocookie.com/embed/s6AonHqzOis?autoplay=1&loop=1&playlist=s6AonHqzOis" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+        document.body.appendChild(box); btn.textContent = "🔇 Stumm";
+      } else { box.remove(); box = null; btn.textContent = "🎵 Musik"; }
+    });
+  })();
 </script>
 </body>
 </html>

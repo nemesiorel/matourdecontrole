@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- SIG-NOMINOMI | Author: KAMDEM FOTSO Patrick (nominomi) | B64: bm9taW5vbWktcGF0cmljay1jcmVhdGlvbi1zb3V2ZXJhaW5lLTIwMjY= | SHA256: af6152e817c761ccf74e9430053b2bd172802a3df02fd8a9bc8a13a415d40433 | KeyFP: f652572dc278490f -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -147,6 +148,7 @@
 <body>
 <div id="barre"></div>
 <div class="lang">
+  <button class="lg" id="btnMusiqueCv" type="button" title="Ambiance musicale (activer / couper)" aria-pressed="false">🎵 Ambiance</button>
   <div class="theme-wrapper" id="themeWrapper">
     <button class="rond" id="rond" title="Sélecteur de thème" aria-label="Thème">●</button>
     <div class="theme-menu" id="themeMenu">
@@ -420,6 +422,7 @@
       <h3>La vitrine &amp; les études</h3>
       <p class="resume" style="display:flex;flex-direction:column;gap:6px">
         <a class="lien" href="https://uravity.matourdecontrole.fr" target="_blank" rel="noopener">uravity.matourdecontrole.fr (Vitrine 3D)</a>
+        <a class="lien" href="https://labo.matourdecontrole.fr" target="_blank" rel="noopener">labo.matourdecontrole.fr (Labo Spatial 3D — 10 Vues)</a>
         <a class="lien" href="https://etudes.matourdecontrole.fr" target="_blank" rel="noopener">etudes.matourdecontrole.fr (Études — Google Identity)</a>
         <a class="lien" href="https://matourdecontrole.fr/articles" target="_blank" rel="noopener">matourdecontrole.fr/articles</a>
         <a class="lien" href="https://matourdecontrole.fr/etude-cockpit" target="_blank" rel="noopener">matourdecontrole.fr/etude-cockpit</a>
@@ -605,6 +608,27 @@
       }
     }
   };
+  (function () {
+    var btn = document.getElementById("btnMusiqueCv");
+    var box = null;
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "lecteurMusiqueCv";
+        box.style.cssText = "position:fixed;bottom:16px;right:18px;width:280px;height:158px;z-index:70;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#03080e;box-shadow:0 10px 28px rgba(0,0,0,.6)";
+        box.innerHTML = '<iframe width="280" height="158" src="https://www.youtube-nocookie.com/embed/s6AonHqzOis?autoplay=1&loop=1&playlist=s6AonHqzOis" title="Ambiance musicale Orel FOTSO" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+        document.body.appendChild(box);
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = "🔇 Couper";
+      } else {
+        box.remove();
+        box = null;
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = "🎵 Ambiance";
+      }
+    });
+  })();
 </script>
 </body>
 </html>
