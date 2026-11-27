@@ -22,6 +22,56 @@ class TestCvMusiqueEtLabo(unittest.TestCase):
             fr_html = f.read()
         self.assertIn("https://labo.matourdecontrole.fr", fr_html)
 
+    def test_zero_vieux_liens_morts_et_cv_complet(self):
+        with open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8") as f:
+            html = f.read()
+        dead = [
+            "https://matourdecontrole.fr/articles",
+            "https://matourdecontrole.fr/etude-cockpit",
+            "https://matourdecontrole.fr/etude-alice",
+            "https://uravity.matourdecontrole.fr",
+            "https://github.com/fotsopatrick/control-tower",
+            "https://github.com/fotsopatrick/agent-gates",
+            "https://github.com/fotsopatrick/agent-tracer",
+            "https://github.com/fotsopatrick/arthur-desktop-ai",
+            "https://github.com/fotsopatrick/sentinelops",
+            "https://github.com/fotsopatrick/skill-sage",
+        ]
+        for url in dead:
+            self.assertNotIn(url, html)
+        live = [
+            "https://labo.matourdecontrole.fr",
+            "https://etudes.matourdecontrole.fr",
+            "https://github.com/fotsopatrick",
+            "https://www.linkedin.com/in/patrick-kamdem-a39a419a",
+            "https://www.youtube.com/@CodeNomiNomi",
+        ]
+        for url in live:
+            self.assertIn(url, html)
+        for token in (
+            "Patrick KAMDEM FOTSO",
+            "MK2i",
+            "Acesy",
+            "Econostic",
+            "DEVAME",
+            "SUPINFO",
+            "INWI",
+            "EPSI Grenoble",
+            "RNCP",
+            "CCNA",
+            "AZ-900",
+            "Spring Boot",
+            "RabbitMQ",
+            "Chorus Pro",
+            "B2 Taxi",
+            "PostgreSQL",
+            "Proxmox",
+            "+33 7 77 53 33 23",
+        ):
+            self.assertIn(token, html)
+        for secret in ("127.0.0.1", "8795", "/home/orel", "7 62 38 89 38"):
+            self.assertNotIn(secret, html)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
