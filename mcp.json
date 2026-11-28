@@ -5,7 +5,7 @@
   "description": "Interface WebMCP permettant aux agents et crawlers IA d'interroger le CV, les projets, les garde-fous et les compétences d'Orel FOTSO.",
   "version": "1.0.0",
   "author": {
-    "name": "Orel FOTSO",
+    "name": "Patrick KAMDEM FOTSO",
     "email": "contact@matourdecontrole.fr",
     "url": "https://matourdecontrole.fr/"
   },
@@ -25,7 +25,7 @@
       "uri": "cv://projects",
       "name": "Featured Projects Catalog",
       "mimeType": "application/json",
-      "description": "Catalogue des 6 projets phares (control-tower, agent-gates, agent-tracer, arthur-desktop-ai, sentinelops, skill-sage)."
+      "description": "Catalogue des projets phares (guard.matourdecontrole.fr, science.matourdecontrole.fr, labo.matourdecontrole.fr, etudes.matourdecontrole.fr)."
     }
   ],
   "tools": [
