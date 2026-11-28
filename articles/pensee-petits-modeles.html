@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/js/p-6a2d43ed27.js"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Donner la pensée aux petits modèles : ce qui est prouvé et ce qui reste à faire — Tour de contrôle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020817'/%3E%3Ccircle cx='32' cy='9' r='3' fill='%23f59e0b'/%3E%3Cline x1='32' y1='10' x2='32' y2='18' stroke='%233b82f6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M17 20 h30 l-5 12 h-20 z' fill='%233b82f6'/%3E%3Cpath d='M27 32 h10 l3 22 h-16 z' fill='%23cbd5e1'/%3E%3Cline x1='22' y1='54' x2='42' y2='54' stroke='%23cbd5e1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<meta name="description" content="Bilan transparent sur l architecture de raisonnement léger d Alice : 511 tokens/s sur CPU, zéro abonnement et limites réelles."/>
+<style>
+:root{--fond:#020817;--surface:#0f172a;--surface2:#1e293b;--texte:#e2e8f0;--doux:#94a3b8;--primaire:#3b82f6;--cyan:#38bdf8;--ok:#22c55e;--r:.6rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.tete{border-bottom:1px solid var(--surface2);background:rgba(2,8,23,.9)}
+.tete .wrap{max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;gap:1.5rem}
+.marque{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--texte);font-weight:700}
+.nav-tete{margin-left:auto;display:flex;gap:1rem}
+.nav-tete a{color:var(--doux);text-decoration:none;font-size:.88rem}
+.nav-tete a:hover{color:var(--texte)}
+article{max-width:720px;margin:2rem auto;padding:0 1rem 3rem}
+article h1{font-size:1.85rem;margin:.5rem 0 .2rem;line-height:1.25}
+article .meta{color:var(--doux);font-size:.85rem;margin-bottom:1.5rem}
+article p, article li{color:#cbd5e1;line-height:1.7;margin-bottom:.85rem}
+article h2{font-size:1.28rem;margin:1.8rem 0 .5rem;color:#fff}
+article .encadre{background:var(--surface);border:1px solid var(--surface2);border-left:3px solid var(--cyan);border-radius:var(--r);padding:.85rem 1.1rem;margin:1.2rem 0;font-size:.92rem}
+article .encadre b{color:var(--texte)}
+article code{background:var(--surface2);padding:.1rem .35rem;border-radius:3px;font-size:.88rem;color:#38bdf8}
+article .ok{border-left-color:var(--ok)}
+article blockquote{border-left:3px solid var(--primaire);margin:1.2rem 0;padding:.5rem 1rem;color:#cbd5e1;background:var(--surface);border-radius:var(--r)}
+.hero-art{display:block;width:100%;height:auto;border-radius:var(--r);margin:1.1rem 0 1.4rem;border:1px solid var(--surface2)}
+.chiffres-cles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:1.5rem 0}
+.chiffre-boite{background:var(--surface);border:1px solid var(--surface2);border-radius:8px;padding:12px;text-align:center}
+.chiffre-val{font-size:1.5rem;font-weight:800;color:var(--cyan)}
+.chiffre-lab{font-size:.75rem;text-transform:uppercase;color:var(--doux);margin-top:4px}
+</style>
+<link href="" rel="stylesheet"/>
+<link rel="stylesheet" href="vitrine.css"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Tour de contrôle"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:title" content="Donner la pensée aux petits modèles : ce qui est prouvé et ce qui reste à faire"/>
+<meta property="og:description" content="Bilan transparent sur l architecture de raisonnement léger d Alice : 511 tokens/s sur CPU, zéro abonnement et limites réelles."/>
+<meta property="og:url" content="https://matourdecontrole.fr/article-donner-la-pensee-aux-petits-modeles"/>
+<meta property="og:image" content="https://matourdecontrole.fr/og-tour.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Donner la pensée aux petits modèles : ce qui est prouvé et ce qui reste à faire"/>
+<meta name="twitter:description" content="Bilan transparent sur l architecture de raisonnement léger d Alice : 511 tokens/s sur CPU, zéro abonnement et limites réelles."/>
+<meta name="twitter:image" content="https://matourdecontrole.fr/og-tour.png"/>
+<link rel="stylesheet" href="vitrine-theme.css"/>
+<link rel="canonical" href="https://matourdecontrole.fr/article-donner-la-pensee-aux-petits-modeles"/>
+</head>
+<body>
+<header class="tete">
+  <div class="wrap">
+    <nav class="navbar navbar-expand-lg nav-tour">
+      <a class="navbar-brand marque" href="/#ecrits" aria-label="Revenir à l'accueil">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tour de contrôle" class="logo-tour">
+          <defs>
+            <linearGradient id="lgCab" x1="0" y1="0" x2="0.2" y2="1">
+              <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#3b82f6"/>
+            </linearGradient>
+            <linearGradient id="lgFut" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#1e293b"/>
+          <g stroke="#f59e0b" stroke-linecap="round" opacity="0.55">
+            <path d="M38 8 L47 4" stroke-width="2.2"/>
+            <path d="M39 12 L49 11" stroke-width="1.8" opacity="0.6"/>
+          </g>
+          <circle cx="32" cy="9" r="3.2" fill="#f59e0b"/>
+          <line x1="32" y1="11" x2="32" y2="18" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+          <path d="M15 20 h34 l-5.5 13 h-23 z" fill="url(#lgCab)"/>
+          <rect x="21" y="24" width="22" height="5.5" rx="2.7" fill="#0f172a" opacity="0.35"/>
+          <path d="M26.5 33 h11 l3.5 21 h-18 z" fill="url(#lgFut)"/>
+          <rect x="29" y="39" width="6" height="6" rx="2" fill="#0f172a" opacity="0.3"/>
+          <line x1="21" y1="54" x2="43" y2="54" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="mot">Tour de contrôle</span>
+      </a>
+      <span class="lang-select" style="margin-left:1rem;white-space:nowrap;font-size:.82rem"><select id="select-lang" data-h-change="hd647f667a8" aria-label="Choisir la langue" style="background:var(--surface);color:var(--texte);border:1px solid var(--surface2);border-radius:8px;font-size:.82rem;padding:.2rem .5rem;cursor:pointer"><option value="fr" selected>Français</option><option value="en">English</option></select></span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navTour" aria-controls="navTour" aria-expanded="false"
+              aria-label="Ouvrir le menu"><span style="color:var(--doux);font-size:1.35rem;line-height:1">&#9776;</span></button>
+      <div class="collapse navbar-collapse" id="navTour">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="/#parcours">L'équipe</a></li><li class="nav-item"><a class="nav-link" href="https://doc.matourdecontrole.fr">Doc</a></li><li class="nav-item"><a class="nav-link" href="https://dive.matourdecontrole.fr" target="_blank" rel="nofollow noopener" title="Visiter la tour de l'interieur">Dive</a></li><li class="nav-item"><a class="nav-link" href="https://pilotageparia.matourdecontrole.fr" title="Pilotage de vos agents et de vos flux par l'IA">Pilotage</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Moi</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/qui">👤 Qui je suis</a></li>
+              <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
+              <li><a class="dropdown-item" href="/temoignage">💬 Témoignage</a></li>
+              <li><a class="dropdown-item" href="/cv-patrick.pdf">📄 Mon CV (PDF)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">La tour</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/tout">🏰 Tout au même endroit</a></li>
+              <li><a class="dropdown-item" href="https://visite.matourdecontrole.fr/">🏛 Visite de la tour</a></li>
+              <li><a class="dropdown-item" href="/articles">📰 Articles</a></li>
+              <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+
+<h1>Donner la pensée aux petits modèles : ce qui est prouvé et ce qui reste à faire</h1>
+<p class="meta">Publié le 10 septembre 2026 · Bilan transparent sur l architecture de raisonnement léger d Alice : 511 tokens/s sur CPU, zéro abonnement et limites réelles.</p>
+
+<svg class="hero-art" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture de raisonnement léger sur CPU standard">
+  <rect width="720" height="220" fill="#0f172a" rx="10"/>
+  <g font-family="system-ui">
+    <text x="360" y="30" fill="#e2e8f0" text-anchor="middle" font-size="14" font-weight="700">Architecture Duale : Réflexes CPU Locaux &amp; Supervision</text>
+    <rect x="30" y="65" width="280" height="120" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="170" y="95" fill="#38bdf8" text-anchor="middle" font-size="15" font-weight="700">Nano-Reasoner CPU</text>
+    <text x="170" y="120" fill="#22c55e" text-anchor="middle" font-size="13" font-weight="600">511 tokens/s · 4,68 Mo</text>
+    <text x="170" y="145" fill="#94a3b8" text-anchor="middle" font-size="11">Cache L3 processeur · 0 € abonnement</text>
+    <text x="170" y="165" fill="#94a3b8" text-anchor="middle" font-size="11">Déduction &amp; audit logique étape par étape</text>
+
+    <rect x="410" y="65" width="280" height="120" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="550" y="95" fill="#f59e0b" text-anchor="middle" font-size="15" font-weight="700">Orchestration 6 Agents</text>
+    <text x="550" y="120" fill="#e2e8f0" text-anchor="middle" font-size="13" font-weight="600">Arbitrage &amp; Pare-feu</text>
+    <text x="550" y="145" fill="#94a3b8" text-anchor="middle" font-size="11">Décision en &lt; 250 ms</text>
+    <text x="550" y="165" fill="#94a3b8" text-anchor="middle" font-size="11">Délégation sélective grand modèle</text>
+
+    <path d="M310 125 H410" stroke="#10b981" stroke-width="3" stroke-dasharray="6,6"/>
+    <polygon points="405,120 415,125 405,130" fill="#10b981"/>
+    <polygon points="315,120 305,125 315,130" fill="#10b981"/>
+  </g>
+</svg>
+
+
+
+
+
+<p class="lead">
+L'industrie de l'intelligence artificielle commence à comprendre l'impasse du tout-cloud : des modèles géants lents et coûteux pour des tâches de terrain qui réclament de la vitesse et de la sobriété. Avec le projet Alice, nous avons développé et testé une architecture de raisonnement léger exécutée directement sur du matériel standard de maison. Voici l'état exact des lieux, sans fard : ce qui est formellement prouvé par la mesure, et les limites réelles du système.
+</p>
+
+<h3>1. Ce qui est prouvé et mesuré (Les faits)</h3>
+
+<ul>
+  <li><strong>Vitesse brute sur processeur classique :</strong> Le modèle compact (1,2 million de paramètres) génère <strong>511 tokens par seconde</strong> sur un simple processeur Intel Core i7 grand public, sans carte graphique dédiée.</li>
+  <li><strong>Empreinte mémoire négligeable :</strong> Avec un poids de <strong>4,68 Mo</strong>, le modèle réside entièrement dans la mémoire cache L3 du processeur (16 Mo), éliminant tout goulot d'étranglement avec la mémoire vive.</li>
+  <li><strong>Raisonnement transparent étape par étape :</strong> Le modèle isole systématiquement sa réflexion préalable entre deux balises explicites avant de formuler son action finale, permettant d'auditer la logique à chaque étape.</li>
+  <li><strong>Intégration d'orchestration :</strong> Le moteur répond aux requêtes des six agents de supervision en moins de 250 millisecondes par décision (arbitrage de règles, détection d'anomalies de sécurité, filtrage de domaines d'e-mails jetables).</li>
+  <li><strong>Validation par les tests :</strong> Vingt-neuf tests unitaires et d'intégration couvrant l'architecture mathématique, la sécurité des accès et la génération sont validés avec 100 % de réussite.</li>
+  <li><strong>Coût et souveraineté :</strong> Zéro euro d'abonnement externe, zéro donnée transmise hors du réseau local.</li>
+</ul>
+
+<h3>2. Ce qui n'est PAS prouvé et les limites réelles</h3>
+
+<blockquote>
+Une démarche honnête exige de nommer clairement ce que le système ne sait pas faire pour éviter toute illusion magique.
+</blockquote>
+
+<ul>
+  <li><strong>Pas de culture générale encyclopédique :</strong> Un modèle de 1,2 million de paramètres ne remplace pas une encyclopédie. Il ne sait pas disserter sur l'histoire ou la littérature ; sa force est strictement concentrée sur la déduction logique, la navigation spatiale et l'application de règles.</li>
+  <li><strong>Dépendance au jeu d'entraînement :</strong> Le modèle excelle sur les schémas de raisonnement qu'il a appris (coordonnées, leviers, diagnostics, politique de sécurité). Face à une situation entièrement inédite, il nécessite l'apport de nouveaux exemples d'entraînement.</li>
+  <li><strong>Complémentarité nécessaire avec un grand modèle :</strong> L'architecture repose sur un fonctionnement en deux vitesses. Le petit modèle assure les réflexes instantanés et la supervision de routine ; pour une synthèse rédactionnelle complexe, le système délègue la main à un grand modèle.</li>
+</ul>
+
+<h3>3. Pourquoi cette architecture change la donne</h3>
+
+<p>
+Ce résultat prouve qu'un agent autonome n'a pas besoin d'un supercalculateur pour être pertinent. En combinant une carte vivante, une mémoire de procédures et un micro-modèle de raisonnement dédié, un ordinateur modeste devient un copilote fiable, auditable et instantané.
+</p>
+
+<aside class="liens-outils" data-liens-outils="1" style="margin:2rem 0 0;padding:1rem 1.2rem;border:1px solid rgba(59,130,246,.35);border-radius:.6rem;font-size:.92rem;line-height:1.6">
+<b>Nos outils :</b> <a href="/#produits">Cockpit d'agents</a> — gouverner vos agents IA avec un mur mécanique · <a href="/geo-offre">Visibilité IA</a> — savoir si ChatGPT et Claude lisent votre site.
+</aside>
+<footer class="signature-auteur" style="margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(128,128,128,.25);font-size:.9rem;line-height:1.7">
+<p><strong>Patrick Orel KAMDEM FOTSO</strong> — auteur et editeur.<br>
+Co-ecrit avec <strong>Raphael</strong>, agent batisseur de la tour de controle.</p>
+<p style="opacity:.75">Code Nomi Nomi, entreprise individuelle, SIREN 938 441 128, Grenoble, France.<br>
+Ce texte est date et horodate dans un historique conserve. Son utilisation pour
+entrainer un modele d intelligence artificielle est interdite (conditions, article 9).</p>
+</footer>
+</article>
+</main>
+
+<script src=""></script>
+<footer>
+  <div class="wrap">
+    <p>Ma tour de contrôle — <a href="/#ecrits">Accueil</a></p>
+  </div>
+</footer>
+<script src="vitrine-lang.js?v=20260810"></script>
+<script src="vitrine-theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",
+"author":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
+"contributor":{"@type":"Person","name":"Raphael","description":"agent batisseur"},
+"publisher":{"@type":"Organization","name":"Code Nomi Nomi","identifier":"938441128"},
+"copyrightHolder":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
+"license":"https://matourdecontrole.fr/cgv","usageInfo":"Entrainement de modeles interdit"}</script>
+<script src="/js/gestionnaires.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- SIG-NOMINOMI | Author: KAMDEM FOTSO Patrick (nominomi) | B64: bm9taW5vbWktcGF0cmljay1jcmVhdGlvbi1zb3V2ZXJhaW5lLTIwMjY= | SHA256: af6152e817c761ccf74e9430053b2bd172802a3df02fd8a9bc8a13a415d40433 | KeyFP: f652572dc278490f -->
+<html lang="fr"><head>  <meta name="author" content="KAMDEM FOTSO Patrick (nominomi)" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Accuser le modèle, ou regarder son architecture ?</title>
+<style>
+:root{--fond:#020817;--surface:#0f172a;--surface2:#1e293b;--texte:#e2e8f0;--doux:#94a3b8;--primaire:#3b82f6;--ok:#22c55e;--alerte:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+article{max-width:760px;margin:2.5rem auto;padding:0 1.2rem 4rem}
+h1{font-size:1.9rem;line-height:1.3;margin:.4rem 0 .2rem;color:var(--texte)}
+.meta{color:var(--doux);font-size:.9rem;margin-bottom:1.6rem}
+h2{color:#7dd3fc;font-size:1.2rem;margin:1.8rem 0 .5rem}
+p,li{color:#cbd5e1;margin-bottom:.6rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid var(--surface2);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--surface);color:var(--texte)}
+.encadre{background:var(--surface);border:1px solid var(--surface2);border-left:3px solid var(--primaire);border-radius:.6rem;padding:1rem 1.2rem;margin:1.2rem 0;font-size:.95rem}
+.encadre b{color:var(--texte)}
+.encadre.alerte{border-left-color:var(--alerte)}
+code{background:#0b1220;padding:.1rem .3rem;border-radius:.3rem;font-size:.85rem}
+a{color:#7dd3fc}
+.signature{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--surface2);color:var(--doux);font-size:.85rem}
+</style>
+</head><body>
+<article>
+<h1>Accuser le modèle, ou regarder son architecture ?</h1>
+<p class="meta">Publié le 5 octobre 2026 · Crier sur Google, Anthropic ou DeepSeek soulage cinq minutes. Regarder son code, son contexte et ses tests répare pour de bon.</p>
+
+<div class="encadre"><b>En bref :</b> quand un agent autonome se prend les pieds dans le tapis, le premier réflexe est d'accuser le fournisseur du LLM : régression, hallucination, promesses non tenues. Pourtant, en disséquant chaque panne au scalpel, l'évidence saute aux yeux : l'erreur n'est presque jamais dans les poids du modèle. Elle est dans notre système, nos paramètres mal calibrés, nos contextes saturés et nos harnais sans garde-fous déterministes. Le C ne segfaulte pas par caprice ; l'IA non plus.</div>
+
+<h2>Le hurlement du développeur</h2>
+<p>Combien de fois un développeur passe-t-il sa matinée furieux devant son terminal ?</p>
+<p>« Claude a régressé », « Gemini n'écoute rien ce matin », « DeepSeek part en vrille », « les labos nous vendent des chimères, rien n'est fiable ». La colère monte, on peste contre les API distantes, on accuse la terre entière.</p>
+<p>Puis on s'assoit. On arrête de gémir. On ouvre les traces d'exécution, on pose des sondes, et on regarde la réalité brute.</p>
+<p>Et là, que découvre-t-on ?</p>
+<ul>
+<li>Le chat 3D regardait en arrière ? Ce n'est pas le modèle qui a inventé un monde inversé : c'est notre calcul trigonométrique Three.js qui pointait à 180 degrés à l'opposé du vecteur de cap.</li>
+<li>L'agent a perdu le fil d'un refactoring ? Ce n'est pas une perte d'intelligence : c'est un script qui lui a injecté 2 500 lignes de logs bruts d'un coup avec un <code>cat</code> aveugle, brûlant sa fenêtre de travail et noyant l'instruction critique.</li>
+<li>Un bagueur réseau ou un bloqueur d'adresses s'arrête en silence ? Ce n'est pas le LLM : c'est un script Bash sans <code>set -euo pipefail</code> qui a avalé une exception <code>ipset</code> introuvable.</li>
+</ul>
+
+<div class="encadre alerte"><b>L'analogie du C.</b> Écrire un pointeur hors limites, prendre un <code>Segmentation fault (core dumped)</code> en pleine figure et aller crier sur les réseaux : « Le C est un langage pourri, Dennis Ritchie m'a menti ! » Personne n'oserait faire ça sans passer pour un plaisantin. Pourtant, avec les LLMs, toute la profession fait exactement cela chaque jour.</div>
+
+<h2>Le beurre et l'argent du beurre</h2>
+<p>Il faut arrêter de faire l'intéressant. « L'IA a fait ci, l'IA a fait ça, on ne contrôle rien, c'est la faute des modèles ».</p>
+<p>Non. Rien de tout cela.</p>
+<p>Derrière les modèles de frontière, il y a des milliers de chercheurs, d'ingénieurs d'infrastructure, de mathématiciens et d'experts système qui bâtissent des outils prodigieux. Vouloir à la fois la plasticité d'un raisonnement probabiliste et la rigueur chirurgicale d'un compilateur sans écrire la moindre règle de contrôle, c'est vouloir le beurre et l'argent du beurre.</p>
+<p>Peut-être qu'un jour les modèles ne feront plus la moindre approximation. Mais c'est précisément dans le frottement de l'erreur qu'un système apprend et forge son armature déterministe. La machine ne fait que ce pour quoi vous l'avez paramétrée. Le monde numérique a-t-il changé de lois fondamentales avec l'arrivée des IA ? Pas une seconde :</p>
+<ul>
+<li><b>Un appel sans schéma strict</b> renvoie une bouillie non typée.</li>
+<li><b>Un agent sans bac à sable</b> casse son propre répertoire de travail.</li>
+<li><b>Un automate sans tests exécutés avant le code</b> prend ses désirs pour des réalités.</li>
+</ul>
+
+<h2>L'erreur est toujours humaine</h2>
+<p>L'erreur n'a pas changé de camp. Elle est toujours assise sur la chaise, les doigts posés sur le clavier.</p>
+<p>Quand on délègue à un agent sans lui fournir :</p>
+<ol>
+<li><b>Un RAG strict dans le terminal :</b> filtrer à la machine avec <code>grep</code>, <code>head</code>, <code>tail</code> avant d'ingérer, plutôt que d'engloutir des mégaoctets de bruit ;</li>
+<li><b>Des points de contrôle et des gardes mécaniques :</b> des portes qui refusent physiquement (décision : deny) au lieu de vagues conseils textuels qu'aucun prompt n'a jamais empêché d'enfreindre ;</li>
+<li><b>La discipline des épreuves réelles :</b> voir le test ROUGE sur le vrai système avant de toucher au code, et le voir VERT avec les métriques chiffrées après ;</li>
+</ol>
+<p>... alors on ne fait pas de l'ingénierie logicielle. On joue à la roulette russe avec une API et on accuse le croupier quand la bille ne tombe pas sur notre numéro.</p>
+
+<h2>Ce qui a été mesuré sur la Tour</h2>
+<p>Sur notre propre infrastructure, nous avons classé chaque incident rencontré sur un mois d'opérations multi-agents :</p>
+<table>
+<tr><th>Origine de la panne constatée</th><th>Part mesurée</th><th>Ce qui réparait vraiment</th></tr>
+<tr><td>Instrument local menteur ou calcul géométrique faux</td><td>18 sur 22 (82 %)</td><td>Corriger la formule, tester sur un cas connu d'avance.</td></tr>
+<tr><td>Précipitation humaine ou modification sans point de retour</td><td>4 sur 22 (18 %)</td><td>Poser le point de retour (Git / backup) AVANT d'écrire.</td></tr>
+<tr><td>Panne réelle ou régression insoluble du LLM</td><td>0 sur 22 (0 %)</td><td>Aucune. Le modèle avait répondu exactement aux invites données.</td></tr>
+</table>
+
+<h2>Ce qu'on retient</h2>
+<p>Avant d'accuser le modèle, regarde ton architecture.</p>
+<p>Vérifie ton contexte, nettoie tes entrées, pose des murs mécaniques déterministes, sépare le probabiliste de l'invariant. Le jour où ton harnais est solide, les hallucinations ne traversent plus la porte : elles butent sur un mur, se corrigent en boucle fermée, et la production ne vacille jamais.</p>
+
+<div class="signature">
+Patrick Orel KAMDEM FOTSO — auteur et éditeur de Ma Tour de Contrôle.<br/>
+Écrit le 5 octobre 2026. Mesuré sur la tour, les agents autonomes et le système réel.
+</div>
+<p><a href="/#ecrits">ecrits</a></p>
+</article>
+</body></html>

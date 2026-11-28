@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/js/p-6a2d43ed27.js"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>L equipe qui ne s arrete pas — Tour de controle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020817'/%3E%3Ccircle cx='32' cy='9' r='3' fill='%23f59e0b'/%3E%3Cline x1='32' y1='10' x2='32' y2='18' stroke='%233b82f6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M17 20 h30 l-5 12 h-20 z' fill='%233b82f6'/%3E%3Cpath d='M27 32 h10 l3 22 h-16 z' fill='%23cbd5e1'/%3E%3Cline x1='22' y1='54' x2='42' y2='54' stroke='%23cbd5e1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<meta name="description" content="Une IA seule bute sur sa limite de session, son quota, sa machine. La réponse n&#x27;est pas une IA plus grosse : une équipe qui se relaie."/>
+<style>
+:root{--fond:#020817;--surface:#0f172a;--surface2:#1e293b;--texte:#e2e8f0;--doux:#94a3b8;--primaire:#3b82f6;--ok:#22c55e;--r:.6rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.tete{border-bottom:1px solid var(--surface2);background:rgba(2,8,23,.9)}
+.tete .wrap{max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;gap:1.5rem}
+.marque{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--texte);font-weight:700}
+.nav-tete{margin-left:auto;display:flex;gap:1rem}
+.nav-tete a{color:var(--doux);text-decoration:none;font-size:.88rem}
+.nav-tete a:hover{color:var(--texte)}
+article{max-width:720px;margin:2rem auto;padding:0 1rem 3rem}
+article h1{font-size:1.8rem;margin:.5rem 0 .1rem;line-height:1.25}
+article .meta{color:var(--doux);font-size:.85rem;margin-bottom:1.5rem}
+article p, article li{color:#cbd5e1;line-height:1.7;margin-bottom:.8rem}
+article h2{font-size:1.25rem;margin:1.8rem 0 .5rem}
+article .encadre{background:var(--surface);border:1px solid var(--surface2);border-left:3px solid var(--primaire);border-radius:var(--r);padding:.8rem 1rem;margin:1rem 0;font-size:.9rem}
+article .encadre b{color:var(--texte)}
+article .ok{border-left-color:var(--ok)}
+.hero-art{display:block;width:100%;height:auto;border-radius:var(--r);margin:1.1rem 0 1.4rem;border:1px solid var(--surface2)}
+</style>
+  <link href="" rel="stylesheet"/>
+  <link rel="stylesheet" href="vitrine.css"/>
+
+<!-- Partage (04/08) : sans ces balises, LinkedIn affiche un lien nu.
+     og:image doit etre une image servie en HTTP — un SVG
+     integre dans la page ne peut pas servir de vignette. -->
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Tour de contrôle"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:title" content="Ce qui compte est à l'intérieur"/>
+<meta property="og:description" content="Une IA seule bute sur sa limite de session, son quota, sa machine. La réponse n&#x27;est pas une IA plus grosse : une équipe qui se relaie."/>
+<meta property="og:url" content="https://matourdecontrole.fr/article-ce-qui-compte-est-a-linterieur.html"/>
+<meta property="og:image" content="https://matourdecontrole.fr/og-tour.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Ce qui compte est à l'intérieur"/>
+<meta name="twitter:description" content="Une IA seule bute sur sa limite de session, son quota, sa machine. La réponse n&#x27;est pas une IA plus grosse : une équipe qui se relaie."/>
+<meta name="twitter:image" content="https://matourdecontrole.fr/og-tour.png"/>
+<link rel="stylesheet" href="vitrine-theme.css"/>
+  <link rel="alternate" hreflang="fr" href="https://matourdecontrole.fr/article-le-relais-des-agents"/>
+<link rel="alternate" hreflang="x-default" href="https://matourdecontrole.fr/article-le-relais-des-agents"/>
+<link rel="alternate" hreflang="en" href="https://matourdecontrole.fr/article-le-relais-des-agents-en"/>
+<link rel="canonical" href="https://matourdecontrole.fr/article-le-relais-des-agents"/>
+</head>
+<body>
+<header class="tete">
+  <div class="wrap">
+    <nav class="navbar navbar-expand-lg nav-tour">
+      <a class="navbar-brand marque" href="/#ecrits" aria-label="Revenir à l'accueil">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tour de contrôle">
+          <rect width="64" height="64" rx="14" fill="#1e293b"/>
+          <line x1="32" y1="10" x2="32" y2="18" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="9" r="3" fill="#3b82f6"/>
+          <path d="M17 20 h30 l-5 12 h-20 z" fill="#3b82f6"/>
+          <path d="M27 32 h10 l3 22 h-16 z" fill="#cbd5e1"/>
+          <line x1="22" y1="54" x2="42" y2="54" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="mot">Tour de contrôle</span>
+      </a>
+      <span class="lang-select" style="margin-left:1rem;white-space:nowrap;font-size:.82rem"><select id="select-lang" data-langue-select="1" aria-label="Choisir la langue" style="background:var(--surface);color:var(--texte);border:1px solid var(--surface2);border-radius:8px;font-size:.82rem;padding:.2rem .5rem;cursor:pointer">
+      <option value="fr" selected>Français</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+    </select></span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navTour" aria-controls="navTour" aria-expanded="false"
+              aria-label="Ouvrir le menu"><span style="color:var(--doux);font-size:1.35rem;line-height:1">&#9776;</span></button>
+      <div class="collapse navbar-collapse" id="navTour">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="/#parcours">L'équipe</a></li><li class="nav-item"><a class="nav-link" href="https://doc.matourdecontrole.fr">Doc</a></li><li class="nav-item"><a class="nav-link" href="https://dive.matourdecontrole.fr" target="_blank" rel="nofollow noopener" title="Visiter la tour de l'interieur">Dive</a></li><li class="nav-item"><a class="nav-link" href="https://cockpit.matourdecontrole.fr" title="Construire un agent morceau par morceau">Pandémonium</a></li><li class="nav-item"><a class="nav-link" href="https://pilotageparia.matourdecontrole.fr" title="Pilotage de vos agents et de vos flux par l'IA">Pilotage</a></li>
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">La tour</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/tout">🏰 Tout au même endroit</a></li>
+              <li><a class="dropdown-item" href="https://visite.matourdecontrole.fr/">🏛 Visite de la tour</a></li>
+              <li><a class="dropdown-item" href="/articles">📰 Articles</a></li>
+              
+          <li><a class="dropdown-item" href="/entrainer-agent">🤖 Entraîner votre agent</a></li>
+          <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Découvrir</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              
+              <li><a class="dropdown-item" href="/essaie-braignak">🔭 Braignak</a></li>
+              <li><a class="dropdown-item" href="/entrainement">🛠 Entraînement</a></li>
+              <li><a class="dropdown-item" href="/limites">🚧 Nos limites</a></li>
+              <li><a class="dropdown-item" href="/soutenir">💛 Soutenir</a></li>
+              <li><a class="dropdown-item" href="https://www.youtube.com/@CodeNomiNomi" target="_blank" rel="noopener">▶ Chaîne YouTube</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+ </header>
+
+<main class="wrap">
+<article>
+<h1>L equipe qui ne s arrete pas</h1>
+<p class="meta">Comment une equipe d agents se relaie autour d un seul cerveau, et ce qui se passe quand Claude atteint sa limite de session.</p>
+<div class="encadre ok"><b>En bref :</b> une IA seule bute sur ses limites (sa fenetre, son quota, sa machine). La reponse n est pas une IA plus grosse, mais une equipe d agents qui se relaient autour d un socle commun : les memes taches, la meme memoire.</div>
+<h2>Le probleme d une seule tete</h2>
+<p>Un agent IA s arrete pour des raisons betes : la <b>limite de session</b> (le quota se reinitialise a heure fixe), la fenetre de contexte qui se remplit, ou la machine. Quand il s arrete, le travail s arrete, sauf si un autre peut reprendre. Il faut alors que l etat soit <b>ecrit dans un endroit partage</b>, et qu un second agent sache le <b>lire et continuer</b>.</p>
+<h2>Deux machines, quatre agents, un socle</h2>
+<p>Deux moteurs, <b>Claude</b> et <b>opencode</b>, tournent chacun a deux endroits : le poste local et le serveur en ligne. Au centre, <b>la tour</b> porte les taches, les circuits et le cerveau commun.</p>
+<figure style="margin:1.7rem 0;border:1px solid #d9dee6;border-radius:10px;padding:1.1rem;overflow-x:auto;background:transparent"><svg viewBox="0 0 620 330" style="max-width:100%;height:auto;display:block;margin:auto" font-family="system-ui,sans-serif" role="img" aria-label="Architecture : quatre agents autour de la tour"><rect x="12" y="12" width="286" height="306" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.35"/><text x="30" y="34" font-size="12" font-weight="700" fill="currentColor" opacity="0.6">nomi (local)</text><rect x="322" y="12" width="286" height="306" rx="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.35"/><text x="340" y="34" font-size="12" font-weight="700" fill="currentColor" opacity="0.6">VPS (en ligne)</text><rect x="40" y="52" width="110" height="48" rx="9" fill="none" stroke="#3b82f6" stroke-width="1.6" opacity="0.55"/><text x="95" y="81" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Claude</text><rect x="40" y="250" width="110" height="48" rx="9" fill="none" stroke="#f59e0b" stroke-width="1.6" opacity="0.55"/><text x="95" y="279" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">opencode</text><rect x="470" y="52" width="110" height="48" rx="9" fill="none" stroke="#3b82f6" stroke-width="1.6" opacity="0.55"/><text x="525" y="81" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Claude</text><rect x="470" y="250" width="110" height="48" rx="9" fill="none" stroke="#f59e0b" stroke-width="1.6" opacity="0.55"/><text x="525" y="279" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">opencode</text><rect x="230" y="132" width="160" height="66" rx="9" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/><text x="310" y="162" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">LA TOUR</text><text x="310" y="180" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">Taches · Memoire</text><line x1="150" y1="76" x2="230" y2="165" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><line x1="150" y1="274" x2="230" y2="165" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><line x1="470" y1="76" x2="390" y2="165" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><line x1="470" y1="274" x2="390" y2="165" stroke="currentColor" stroke-width="1.5" opacity="0.5"/></svg><figcaption style="font-size:.85rem;opacity:.7;margin-top:.7rem">trait : les taches partagees ; chaque agent ecrit et lit dans la tour</figcaption></figure><p>Aucun agent n est le patron. Ce qui les tient, c est le socle commun.</p>
+<h2>Un cerveau commun qui se met a jour tout seul</h2>
+<p>Le piege classique : chaque agent a sa memoire, personne ne sait ce que l autre a appris. Ici il y en a <b>une seule</b>, sur le serveur, pour ne dependre de personne.</p>
+<figure style="margin:1.7rem 0;border:1px solid #d9dee6;border-radius:10px;padding:1.1rem;overflow-x:auto;background:transparent"><svg viewBox="0 0 640 120" style="max-width:100%;height:auto;display:block;margin:auto" font-family="system-ui,sans-serif" role="img" aria-label="Flux de la memoire"><rect x="10" y="35" width="130" height="52" rx="9" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/><text x="75" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Un agent</text><text x="75" y="76" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">ecrit</text><line x1="140" y1="61" x2="170" y2="61" stroke="currentColor" stroke-width="1.6" opacity="0.6"/><path d="M170 61 l-9 -5 v10 z" fill="currentColor" opacity="0.6"/><rect x="170" y="35" width="130" height="52" rx="9" fill="none" stroke="#f59e0b" stroke-width="1.6" opacity="0.55"/><text x="235" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Depot</text><text x="235" y="76" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">central</text><line x1="300" y1="61" x2="330" y2="61" stroke="currentColor" stroke-width="1.6" opacity="0.6"/><path d="M330 61 l-9 -5 v10 z" fill="currentColor" opacity="0.6"/><rect x="330" y="35" width="130" height="52" rx="9" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/><text x="395" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Copie</text><text x="395" y="76" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">auto a jour</text><line x1="460" y1="61" x2="490" y2="61" stroke="currentColor" stroke-width="1.6" opacity="0.6"/><path d="M490 61 l-9 -5 v10 z" fill="currentColor" opacity="0.6"/><rect x="490" y="35" width="130" height="52" rx="9" fill="none" stroke="#3b82f6" stroke-width="1.6" opacity="0.55"/><text x="555" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Tous</text><text x="555" y="76" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">lisent</text><text x="245" y="26" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">push</text><text x="405" y="26" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">hook auto</text></svg><figcaption style="font-size:.85rem;opacity:.7;margin-top:.7rem">une ecriture chez l'un devient lisible par tous en quelques secondes</figcaption></figure><p>Un agent ecrit, ca se pousse, un <b>garde-fou automatique</b> rafraichit la copie que tout le monde lit. En montant ca, on a trouve que l ancienne synchro <b>tournait dans le vide depuis le debut</b> : elle est reparee.</p>
+<h2>Le relais : quand Claude atteint sa limite</h2>
+<p>Le coeur. Quand Claude touche sa limite de session, il s arrete net. Mais comme il a ecrit son etat dans la tache et la memoire, <b>opencode prend le relais</b> : meme tache, meme memoire, il continue.</p>
+<figure style="margin:1.7rem 0;border:1px solid #d9dee6;border-radius:10px;padding:1.1rem;overflow-x:auto;background:transparent"><svg viewBox="0 0 620 300" style="max-width:100%;height:auto;display:block;margin:auto" font-family="system-ui,sans-serif" role="img" aria-label="Le relais entre Claude et opencode"><circle cx="40" cy="42" r="17" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="40" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">1</text><rect x="75" y="20" width="520" height="44" rx="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.5"/><text x="95" y="48" font-size="14" fill="currentColor">Claude travaille et ecrit son etat dans la tour</text><line x1="40" y1="59" x2="40" y2="90" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M40 90 l-5 -9 h10 z" fill="currentColor" opacity="0.5"/><circle cx="40" cy="112" r="17" fill="none" stroke="#f59e0b" stroke-width="2"/><text x="40" y="117" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">2</text><rect x="75" y="90" width="520" height="44" rx="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.5"/><text x="95" y="118" font-size="14" fill="currentColor">Limite de session atteinte : Claude s'arrete</text><line x1="40" y1="129" x2="40" y2="160" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M40 160 l-5 -9 h10 z" fill="currentColor" opacity="0.5"/><circle cx="40" cy="182" r="17" fill="none" stroke="#f59e0b" stroke-width="2"/><text x="40" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">3</text><rect x="75" y="160" width="520" height="44" rx="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.5"/><text x="95" y="188" font-size="14" fill="currentColor">opencode lit la meme tache, la meme memoire, et reprend</text><line x1="40" y1="199" x2="40" y2="230" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M40 230 l-5 -9 h10 z" fill="currentColor" opacity="0.5"/><circle cx="40" cy="252" r="17" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="40" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">4</text><rect x="75" y="230" width="520" height="44" rx="9" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.5"/><text x="95" y="258" font-size="14" fill="currentColor">Le quota revient : Claude relit ce qu'opencode a fait et enchaine</text></svg><figcaption style="font-size:.85rem;opacity:.7;margin-top:.7rem">le travail ne s'arrete pas parce qu'un agent, lui, s'arrete</figcaption></figure><p>La meme idee qu un chantier ou les equipes se relaient : personne ne travaille sans fin, mais le chantier avance sans interruption. La seule condition : l etat toujours ecrit dans le socle.</p>
+<h2>Ce qui garde le relais honnete</h2>
+<p>Un relais mal tenu casse ce que le precedent a fait. D ou les <b>garde-fous</b>, des murs deterministes : un seul chemin de publication qui teste et annule si un test echoue ; les tests d abord comme porte ; rien hors circuit sans autorisation.</p>
+<div class="encadre"><b>Le principe :</b> une regle qui compte ne se confie pas a la memoire d un agent, elle se batit en mur. Un agent oublie ; un mur, non.</div>
+<h2>Ce que ca ne fait pas encore</h2>
+<p>Le relais n est pas instantane : chaque agent lit le socle quand il demarre, pas en continu. La memoire est partagee, pas encore live a la seconde. Une architecture qui grandit une piece a la fois, mais qui tient deja sa promesse : <b>l equipe ne s arrete pas quand un agent s arrete.</b></p>
+
+<aside class="liens-outils" data-liens-outils="1" style="margin:2rem 0 0;padding:1rem 1.2rem;border:1px solid rgba(59,130,246,.35);border-radius:.6rem;font-size:.92rem;line-height:1.6">
+<b>Nos outils :</b> <a href="/#produits">Cockpit d'agents</a> — gouverner vos agents IA avec un mur mécanique · <a href="/geo-offre">Visibilité IA</a> — savoir si ChatGPT et Claude lisent votre site.
+</aside>
+<footer class="signature-auteur" style="margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(128,128,128,.25);font-size:.9rem;line-height:1.7">
+<p><strong>Patrick Orel KAMDEM FOTSO</strong> — auteur et editeur.<br>
+Co-ecrit avec <strong>Raphael</strong>, agent batisseur de la tour de controle.</p>
+<p style="opacity:.75">Code Nomi Nomi, entreprise individuelle, SIREN 938 441 128, Grenoble, France.<br>
+Ce texte est date et horodate dans un historique conserve. Son utilisation pour
+entrainer un modele d intelligence artificielle est interdite (conditions, article 9).</p>
+</footer>
+</article>
+</main>
+<script src=""></script>
+<footer>
+  <div class="wrap">
+    <p>Ma tour de contrôle — <a href="/#ecrits">Accueil</a> · <a href="/articles">Articles</a> · <a href="/limites">Nos limites</a></p>
+  </div>
+</footer>
+<script src="vitrine-lang.js?v=20260810"></script>
+<a href="/essaie-braignak" class="braignak-fab" title="Discuter avec Braignak">🔭</a>
+<script src="/js/p-d0de7f3721.js"></script>
+<script src="vitrine-theme.js"></script>
+  <script src="vitrine-vocab.js?v=20260903"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",
+"author":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
+"contributor":{"@type":"Person","name":"Raphael","description":"agent batisseur"},
+"publisher":{"@type":"Organization","name":"Code Nomi Nomi","identifier":"938441128"},
+"copyrightHolder":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
+"license":"https://matourdecontrole.fr/cgv","usageInfo":"Entrainement de modeles interdit"}</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script src="/js/p-3afe1ecf70.js"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mon clone ne me remplace pas : il rend mes décisions lisibles — Tour de contrôle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020817'/%3E%3Ccircle cx='32' cy='9' r='3' fill='%23f59e0b'/%3E%3Cline x1='32' y1='10' x2='32' y2='18' stroke='%233b82f6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M17 20 h30 l-5 12 h-20 z' fill='%233b82f6'/%3E%3Cpath d='M27 32 h10 l3 22 h-16 z' fill='%23cbd5e1'/%3E%3Cline x1='22' y1='54' x2='42' y2='54' stroke='%23cbd5e1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<meta name="description" content="J&#x27;ai écrit comment je décide. Mes agents l&#x27;appliquent, et quand ils ne peuvent pas trancher, ils posent une fiche au lieu d&#x27;une question perdue."/>
+<style>
+:root{--fond:#020817;--surface:#0f172a;--surface2:#1e293b;--texte:#e2e8f0;--doux:#94a3b8;--primaire:#3b82f6;--ok:#22c55e;--r:.6rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.tete{border-bottom:1px solid var(--surface2);background:rgba(2,8,23,.9)}
+.tete .wrap{max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;gap:1.5rem}
+.marque{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--texte);font-weight:700}
+.nav-tete{margin-left:auto;display:flex;gap:1rem}
+.nav-tete a{color:var(--doux);text-decoration:none;font-size:.88rem}
+.nav-tete a:hover{color:var(--texte)}
+article{max-width:720px;margin:2rem auto;padding:0 1rem 3rem}
+article h1{font-size:1.8rem;margin:.5rem 0 .1rem;line-height:1.25}
+article .meta{color:var(--doux);font-size:.85rem;margin-bottom:1.5rem}
+article p, article li{color:#cbd5e1;line-height:1.7;margin-bottom:.8rem}
+article h2{font-size:1.25rem;margin:1.8rem 0 .5rem}
+article .encadre{background:var(--surface);border:1px solid var(--surface2);border-left:3px solid var(--primaire);border-radius:var(--r);padding:.8rem 1rem;margin:1rem 0;font-size:.9rem}
+article .encadre b{color:var(--texte)}
+article code{background:var(--surface2);padding:.1rem .35rem;border-radius:3px;font-size:.88rem}
+article .ok{border-left-color:var(--ok)}
+article blockquote{border-left:3px solid var(--primaire);margin:1.2rem 0;padding:.4rem 1rem;color:#cbd5e1;background:var(--surface);border-radius:var(--r)}
+.hero-art{display:block;width:100%;height:auto;border-radius:var(--r);margin:1.1rem 0 1.4rem;border:1px solid var(--surface2)}
+</style>
+  <link href="" rel="stylesheet"/>
+  <link rel="stylesheet" href="vitrine.css"/>
+
+<!-- Partage (04/08) : sans ces balises, LinkedIn affiche un lien nu.
+     og:image doit etre une image servie en HTTP — un SVG
+     integre dans la page ne peut pas servir de vignette. -->
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Tour de contrôle"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:title" content="Mon clone ne me remplace pas : il rend mes décisions lisibles"/>
+<meta property="og:description" content="J&#x27;ai écrit comment je décide. Mes agents l&#x27;appliquent, et quand ils ne peuvent pas trancher, ils posent une fiche au lieu d&#x27;une question perdue."/>
+<meta property="og:url" content="https://matourdecontrole.fr/article-mon-clone"/>
+<meta property="og:image" content="https://matourdecontrole.fr/og-tour.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Mon clone ne me remplace pas : il rend mes décisions lisibles"/>
+<meta name="twitter:description" content="J&#x27;ai écrit comment je décide. Mes agents l&#x27;appliquent, et quand ils ne peuvent pas trancher, ils posent une fiche au lieu d&#x27;une question perdue."/>
+<meta name="twitter:image" content="https://matourdecontrole.fr/og-tour.png"/>
+<link rel="stylesheet" href="vitrine-theme.css"/>
+  <link rel="alternate" hreflang="fr" href="https://matourdecontrole.fr/article-mon-clone"/>
+<link rel="alternate" hreflang="x-default" href="https://matourdecontrole.fr/article-mon-clone"/>
+<link rel="alternate" hreflang="en" href="https://matourdecontrole.fr/article-mon-clone-en"/>
+<link rel="canonical" href="https://matourdecontrole.fr/article-mon-clone"/>
+</head>
+<body>
+<header class="tete">
+  <div class="wrap">
+    <nav class="navbar navbar-expand-lg nav-tour">
+      <a class="navbar-brand marque" href="/#ecrits" aria-label="Revenir à l'accueil">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tour de contrôle" class="logo-tour">
+          <defs>
+            <linearGradient id="lgCab" x1="0" y1="0" x2="0.2" y2="1">
+              <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#3b82f6"/>
+            </linearGradient>
+            <linearGradient id="lgFut" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#1e293b"/>
+          <g stroke="#f59e0b" stroke-linecap="round" opacity="0.55">
+            <path d="M38 8 L47 4" stroke-width="2.2"/>
+            <path d="M39 12 L49 11" stroke-width="1.8" opacity="0.6"/>
+          </g>
+          <circle cx="32" cy="9" r="3.2" fill="#f59e0b"/>
+          <line x1="32" y1="11" x2="32" y2="18" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+          <path d="M15 20 h34 l-5.5 13 h-23 z" fill="url(#lgCab)"/>
+          <rect x="21" y="24" width="22" height="5.5" rx="2.7" fill="#0f172a" opacity="0.35"/>
+          <path d="M26.5 33 h11 l3.5 21 h-18 z" fill="url(#lgFut)"/>
+          <rect x="29" y="39" width="6" height="6" rx="2" fill="#0f172a" opacity="0.3"/>
+          <line x1="21" y1="54" x2="43" y2="54" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="mot">Tour de contrôle</span>
+      </a>
+      <span class="lang-select" style="margin-left:1rem;white-space:nowrap;font-size:.82rem"><select id="select-lang" data-h-change="hd647f667a8" aria-label="Choisir la langue" style="background:var(--surface);color:var(--texte);border:1px solid var(--surface2);border-radius:8px;font-size:.82rem;padding:.2rem .5rem;cursor:pointer"><option value="fr" selected>Français</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navTour" aria-controls="navTour" aria-expanded="false"
+              aria-label="Ouvrir le menu"><span style="color:var(--doux);font-size:1.35rem;line-height:1">&#9776;</span></button>
+      <div class="collapse navbar-collapse" id="navTour">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="/#parcours">L'équipe</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:var(--primaire);font-weight:600">📚 Études</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/etudes" style="font-weight:600">📚 Toutes les études</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/etude-competence-beelzebuth">🌀 Beelzebuth (暴食之王)</a></li>
+              <li><a class="dropdown-item" href="https://pilotageparia.matourdecontrole.fr">⚡ Pilotage par l'IA</a></li>
+              <li><a class="dropdown-item" href="/etude-gouvernance-agents">🛡️ Gouvernance des Agents</a></li>
+              <li><a class="dropdown-item" href="https://cockpit.matourdecontrole.fr">🏰 Pandémonium (Salle 3D)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://doc.matourdecontrole.fr">Doc</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Moi</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/qui">👤 Qui je suis</a></li>
+              <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
+              <li><a class="dropdown-item" href="/temoignage">💬 Témoignage</a></li>
+              <li><a class="dropdown-item" href="/cv-patrick.pdf">📄 Mon CV (PDF)</a></li>
+              <li><a class="dropdown-item" href="/cv-patrick-en.pdf">📄 My CV (PDF)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">La tour</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/tout">🏰 Tout au même endroit</a></li>
+              <li><a class="dropdown-item" href="https://visite.matourdecontrole.fr/">🏛 Visite de la tour</a></li>
+              <li><a class="dropdown-item" href="/articles">📰 Articles</a></li>
+              <li><a class="dropdown-item" href="https://github.com/fotsopatrick/control-tower" target="_blank" rel="noopener">🏰 Control Tower (code public)</a></li>
+          <li><a class="dropdown-item" href="/entrainer-agent">🤖 Entraîner votre agent</a></li>
+          <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Découvrir</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="https://github.com/fotsopatrick/tour-community" target="_blank" rel="noopener">🌐 Community</a></li>
+              <li><a class="dropdown-item" href="/essaie-braignak">🔭 Braignak</a></li>
+              <li><a class="dropdown-item" href="/entrainement">🛠 Entraînement</a></li>
+              <li><a class="dropdown-item" href="/limites">🚧 Nos limites</a></li>
+              <li><a class="dropdown-item" href="https://www.youtube.com/@OrelFOTSO" target="_blank" rel="noopener">▶ Chaîne YouTube</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+ </header>
+
+<main class="wrap">
+<article>
+<h1>Mon clone ne me remplace pas : il rend mes décisions lisibles</h1>
+<p class="meta">Neuf règles écrites, appliquées par des agents — et un tableau qui montre où ça coince vraiment.</p>
+
+<p>Un clone, dans les films, c'est une copie de la personne. Ici, non. Mon clone ne sait
+pas ce que je pense. Il sait <b>comment je décide</b>, parce que je l'ai écrit.</p>
+
+<p>C'est une page, dans la tour, qui dit trois choses et rien d'autre : mes règles de
+décision, ce qui est fini, et ce qui est arrêté. Quand un de mes agents doit trancher,
+il lit cette page. Quand il ne peut pas trancher, il pose une fiche « décision » au lieu
+de poser une question dans une conversation qui se perdra.</p>
+
+<h2>Les neuf règles, telles qu'elles sont écrites</h2>
+
+<div class="encadre">
+<p><b>Prouver, jamais affirmer.</b> Une ligne enregistrée dans une base n'est ni visible
+ni utilisable. On ouvre l'écran, on regarde, on montre le changement. Sinon ce n'est pas fait.</p>
+<p><b>Tester puis retester.</b> Une réparation n'est finie que quand le contrôle qui avait
+trouvé le défaut repasse au vert.</p>
+<p><b>Tester en test, jamais chez les gens.</b> On travaille sur une copie d'essai.
+S'il n'y a pas de copie d'essai, on le dit avant de toucher au vrai.</p>
+<p><b>Les questions vont dans les décisions.</b> Jamais une question perdue dans une
+conversation : une fiche, avec la recommandation déjà écrite.</p>
+<p><b>Compter ce qui compte, refuser ce qui décore.</b> Un chiffre mesuré informe.
+Un chiffre choisi pour faire joli décore : on le refuse.</p>
+<p><b>Écrire simple.</b> Phrases courtes, mots de tous les jours. Un enfant de six ans
+doit suivre l'idée.</p>
+<p><b>Contredire quand c'est faux.</b> On ne dit pas oui pour faire plaisir. On dit ce qui
+est, même quand ça dérange.</p>
+<p><b>Ce qui est compliqué part à l'étude.</b> Une tâche délicate devient une étude,
+pas un bricolage à l'aveugle.</p>
+<p><b>Prouver par le changement.</b> La preuve n'est pas un message qui dit « c'est fait ».
+C'est l'écran d'avant et l'écran d'après.</p>
+</div>
+
+<h2>Ce que ça a changé, en chiffres</h2>
+
+<p>La page du clone ne montre pas seulement des règles. Elle montre l'état réel des travaux
+confiés aux agents — et c'est là que la surprise arrive.
+<b>35 travaux sont à l'arrêt, et aucun n'est bloqué par un problème de code.</b></p>
+
+<p><b>16 travaux</b> : l'agent n'a pas le droit de faire tourner ce qu'il vient d'écrire.
+Il produit le code, il ne peut pas le lancer, donc il ne peut pas le prouver. Alors il dit
+« il me manque quelque chose », et il recommence.</p>
+
+<p><b>10 travaux</b> : l'agent n'a accès ni au serveur ni à la mise en ligne. Il prépare,
+un humain pose.</p>
+
+<p><b>5 travaux</b> : le travail attend une décision humaine — choisir entre deux options,
+valider une fusion, arbitrer. Un agent ne doit pas trancher à ma place.</p>
+
+<p><b>4 travaux</b> : il manque une matière extérieure — un lien, une capture d'écran,
+la réponse de quelqu'un. Rien à coder.</p>
+
+<div class="encadre ok">
+<p><b>Voilà la découverte, et elle ne se devine pas :</b> le mur n'est pas la difficulté
+technique. Le mur est un droit refusé, un accès manquant, ou une décision que personne
+n'a prise.</p>
+<p>Sans cette page, ces 35 travaux auraient l'air « en cours ». Chacun aurait sa raison,
+quelque part, dans un fil de discussion. Rassemblés dans une seule colonne, ils disent
+autre chose : le goulot d'étranglement, c'est moi.</p>
+</div>
+
+<h2>Une trouvaille qui n'aurait pas dû en être une</h2>
+
+<p>Un exemple précis, sorti du même relevé. Sur <b>445 fiches de réponse et 133 fiches de
+décision</b> enregistrées dans la tour, un de mes agents en avait écrit <b>zéro</b>.
+Pas une seule, depuis le début.</p>
+
+<p>Ce n'était pas de la mauvaise volonté. Un autre agent disposait d'un outil pour déposer
+ses réponses ; lui n'en avait pas. Il parlait, ses réponses restaient dans la conversation,
+et rien n'arrivait jamais dans la tour. On a posé le tuyau qui manquait, et la première
+fiche est arrivée.</p>
+
+<blockquote>Ce genre de trou ne se voit pas en lisant le code. Il se voit en comptant.
+Un agent qui produit zéro de ce que tous les autres produisent n'est pas un agent
+silencieux : c'est un agent débranché.</blockquote>
+
+<h2>Ce que le clone ne fait pas</h2>
+
+<p>Il ne décide pas à ma place. Sur les 35 travaux arrêtés, cinq attendent explicitement
+mon arbitrage, et le clone les laisse attendre. C'est écrit dans ses règles : un agent ne
+tranche pas ce qui appartient à la personne.</p>
+
+<p>Il ne devine pas non plus. Quand il ne sait pas, il écrit « il me manque ceci » — et
+c'est exactement ce qui produit les seize blocages du premier rang. Un agent qui inventerait
+une réponse ferait disparaître ces seize lignes du relevé. Le relevé serait plus beau,
+et faux.</p>
+
+<p>Les chiffres de cet article sont relevés sur la page du clone dans la tour, le
+10 septembre 2026. Les neuf règles sont recopiées telles qu'elles y sont écrites.</p>
+
+<aside class="liens-outils" data-liens-outils="1" style="margin:2rem 0 0;padding:1rem 1.2rem;border:1px solid rgba(59,130,246,.35);border-radius:.6rem;font-size:.92rem;line-height:1.6">
+<b>Nos outils :</b> <a href="/#produits">Cockpit d'agents</a> — gouverner vos agents IA avec un mur mécanique · <a href="/geo-offre">Visibilité IA</a> — savoir si ChatGPT et Claude lisent votre site.
+</aside>
+<footer class="signature-auteur" style="margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(128,128,128,.25);font-size:.9rem;line-height:1.7">
+<p><strong>Patrick Orel KAMDEM FOTSO</strong> — auteur et editeur.<br>
+Co-ecrit avec <strong>Raphael</strong>, agent batisseur de la tour de controle.</p>
+<p style="opacity:.75">Code Nomi Nomi, entreprise individuelle, SIREN 938 441 128, Grenoble, France.<br>
+Ce texte est date et horodate dans un historique conserve. Son utilisation pour
+entrainer un modele d intelligence artificielle est interdite (conditions, article 9).</p>
+</footer>
+</article>
+</main>
+<script src=""></script>
+<footer>
+  <div class="wrap">
+    <p>Ma tour de contrôle — <a href="/#ecrits">Accueil</a></p>
+  </div>
+</footer>
+<script src="vitrine-lang.js?v=20260810"></script>
+<a href="https://whatsapp.com/channel/0029VbD2GTf17Emngir55J0O" class="whatsapp-fab" title="WhatsApp" target="_blank" rel="noopener" style="position:fixed;right:1.25rem;bottom:5.5rem;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:9999;"><svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" style="width:28px;height:28px;max-width:28px;max-height:28px;fill:#ffffff;display:block;"><path fill="#ffffff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a href="/essaie-braignak" class="braignak-fab" title="Discuter avec Braignak">🔭</a>
+<script src="/js/p-d0de7f3721.js"></script>
+<script src="vitrine-theme.js"></script>
+  <script src="vitrine-vocab.js?v=20260903"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",
+"author":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
+"contributor":{"@type":"Person","name":"Raphael","description":"agent batisseur"},
+"publisher":{"@type":"Organization","name":"Code Nomi Nomi","identifier":"938441128"},
+"copyrightHolder":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
+"license":"https://matourdecontrole.fr/cgv","usageInfo":"Entrainement de modeles interdit"}</script>
+<script src="/js/gestionnaires.js" defer></script>
+</body>
+</html>
