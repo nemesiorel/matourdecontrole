@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<script src="/js/p-6a2d43ed27.js"></script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>J'ai écrit du code assembleur en parlant à une machine — Tour de contrôle</title>
@@ -28,8 +27,6 @@ article code{background:var(--surface2);padding:.1rem .35rem;border-radius:3px;f
 article .ok{border-left-color:var(--ok)}
 .hero-art{display:block;width:100%;height:auto;border-radius:var(--r);margin:1.1rem 0 1.4rem;border:1px solid var(--surface2)}
 </style>
-  <link href="" rel="stylesheet"/>
-  <link rel="stylesheet" href="vitrine.css"/>
 
 <!-- Partage (04/08) : sans ces balises, LinkedIn affiche un lien nu.
      og:image doit etre une image servie en HTTP — un SVG
@@ -47,67 +44,25 @@ article .ok{border-left-color:var(--ok)}
 <meta name="twitter:title" content="J'ai écrit du code assembleur en parlant à une machine"/>
 <meta name="twitter:description" content="Et si le plus bas niveau de la programmation se dictait ? De l&#x27;assembleur écrit en parlant à une machine, rien entre toi et le silicium."/>
 <meta name="twitter:image" content="https://matourdecontrole.fr/og-tour.png"/>
-<link rel="stylesheet" href="vitrine-theme.css"/>
   <link rel="alternate" hreflang="fr" href="https://matourdecontrole.fr/article-ecrire-en-assembleur-a-la-voix"/>
 <link rel="alternate" hreflang="x-default" href="https://matourdecontrole.fr/article-ecrire-en-assembleur-a-la-voix"/>
 <link rel="alternate" hreflang="en" href="https://matourdecontrole.fr/article-ecrire-en-assembleur-a-la-voix-en"/>
 <link rel="canonical" href="https://matourdecontrole.fr/article-ecrire-en-assembleur-a-la-voix"/>
+  <link rel="stylesheet" href="article.css"/>
 </head>
 <body>
-<header class="tete">
-  <div class="wrap">
-    <nav class="navbar navbar-expand-lg nav-tour">
-      <a class="navbar-brand marque" href="/#ecrits" aria-label="Revenir à l'accueil">
-        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tour de contrôle">
-          <rect width="64" height="64" rx="14" fill="#1e293b"/>
-          <line x1="32" y1="10" x2="32" y2="18" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="32" cy="9" r="3" fill="#3b82f6"/>
-          <path d="M17 20 h30 l-5 12 h-20 z" fill="#3b82f6"/>
-          <path d="M27 32 h10 l3 22 h-16 z" fill="#cbd5e1"/>
-          <line x1="22" y1="54" x2="42" y2="54" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <span class="mot">Tour de contrôle</span>
-      </a>
-      <span class="lang-select" style="margin-left:1rem;white-space:nowrap;font-size:.82rem"><select id="select-lang" data-langue-select="1" aria-label="Choisir la langue" style="background:var(--surface);color:var(--texte);border:1px solid var(--surface2);border-radius:8px;font-size:.82rem;padding:.2rem .5rem;cursor:pointer">
-      <option value="fr" selected>Français</option>
-      <option value="en">English</option>
-      <option value="ja">日本語</option>
-      <option value="zh">中文</option>
-    </select></span>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-              data-bs-target="#navTour" aria-controls="navTour" aria-expanded="false"
-              aria-label="Ouvrir le menu"><span style="color:var(--doux);font-size:1.35rem;line-height:1">&#9776;</span></button>
-      <div class="collapse navbar-collapse" id="navTour">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="/#parcours">L'équipe</a></li><li class="nav-item"><a class="nav-link" href="https://doc.matourdecontrole.fr">Doc</a></li><li class="nav-item"><a class="nav-link" href="https://dive.matourdecontrole.fr" target="_blank" rel="nofollow noopener" title="Visiter la tour de l'interieur">Dive</a></li><li class="nav-item"><a class="nav-link" href="https://cockpit.matourdecontrole.fr" title="Construire un agent morceau par morceau">Pandémonium</a></li><li class="nav-item"><a class="nav-link" href="https://pilotageparia.matourdecontrole.fr" title="Pilotage de vos agents et de vos flux par l'IA">Pilotage</a></li>
-          
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">La tour</a>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="/tout">🏰 Tout au même endroit</a></li>
-              <li><a class="dropdown-item" href="https://visite.matourdecontrole.fr/">🏛 Visite de la tour</a></li>
-              <li><a class="dropdown-item" href="/articles">📰 Articles</a></li>
-              
-          <li><a class="dropdown-item" href="/entrainer-agent">🤖 Entraîner votre agent</a></li>
-          <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Découvrir</a>
-            <ul class="dropdown-menu dropdown-menu-end">
-              
-              <li><a class="dropdown-item" href="/essaie-braignak">🔭 Braignak</a></li>
-              <li><a class="dropdown-item" href="/entrainement">🛠 Entraînement</a></li>
-              <li><a class="dropdown-item" href="/limites">🚧 Nos limites</a></li>
-              <li><a class="dropdown-item" href="/soutenir">💛 Soutenir</a></li>
-              <li><a class="dropdown-item" href="https://www.youtube.com/@CodeNomiNomi" target="_blank" rel="noopener">▶ Chaîne YouTube</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
+<header class="art-tete">
+  <div class="art-wrap">
+    <a class="art-marque" href="/#ecrits">Tour de contrôle</a>
+    <nav class="art-nav" aria-label="Navigation du site">
+      <a href="/#ecrits">Écrits</a>
+      <a href="/#parcours">Parcours</a>
+      <a href="/#produits">Projets</a>
+      <a href="/#science">Science</a>
+      <a href="https://etudes.matourdecontrole.fr" target="_blank" rel="noopener">Études</a>
     </nav>
   </div>
- </header>
+</header>
 
 <main class="wrap">
 <article>
@@ -121,8 +76,7 @@ article .ok{border-left-color:var(--ok)}
   
 
 <aside class="liens-outils" data-liens-outils="1" style="margin:2rem 0 0;padding:1rem 1.2rem;border:1px solid rgba(59,130,246,.35);border-radius:.6rem;font-size:.92rem;line-height:1.6">
-<b>Nos outils :</b> <a href="/#produits">Cockpit d'agents</a> — gouverner vos agents IA avec un mur mécanique · <a href="/geo-offre">Visibilité IA</a> — savoir si ChatGPT et Claude lisent votre site.
-</aside>
+<b>Nos outils :</b> <a href="/#produits">Cockpit d'agents</a> — gouverner vos agents IA avec un mur mécanique</aside>
 <footer class="signature-auteur" style="margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(128,128,128,.25);font-size:.9rem;line-height:1.7">
 <p><strong>Patrick Orel KAMDEM FOTSO</strong> — auteur et editeur.<br>
 Co-ecrit avec <strong>Raphael</strong>, agent batisseur de la tour de controle.</p>
@@ -132,17 +86,9 @@ entrainer un modele d intelligence artificielle est interdite (conditions, artic
 </footer>
 </article>
 </main>
-<script src=""></script>
-<footer>
-  <div class="wrap">
-    <p>Ma tour de contrôle — <a href="/#ecrits">Accueil</a></p>
-  </div>
+<footer class="art-pied">
+  <div class="art-wrap"><span>Tour de contrôle — <a href="/#ecrits">Accueil</a></span></div>
 </footer>
-<script src="vitrine-lang.js?v=20260810"></script>
-<a href="/essaie-braignak" class="braignak-fab" title="Discuter avec Braignak">🔭</a>
-<script src="/js/p-d0de7f3721.js"></script>
-<script src="vitrine-theme.js"></script>
-  <script src="vitrine-vocab.js?v=20260903"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",
 "author":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
 "contributor":{"@type":"Person","name":"Raphael","description":"agent batisseur"},

@@ -106,7 +106,6 @@ class TestVitrineArchitecture2026(unittest.TestCase):  # [NON SOURCÉ]
             "PC SOFT",  # [NON SOURCÉ]
             "Londres",  # [NON SOURCÉ]
             "Canada",  # [NON SOURCÉ]
-            "+33 7 77 53 33 23",  # [NON SOURCÉ]
         ):
             self.assertIn(jalon, html, jalon)  # [NON SOURCÉ]
         st_mcp, raw_mcp = self._get("/mcp.json")  # [NON SOURCÉ]

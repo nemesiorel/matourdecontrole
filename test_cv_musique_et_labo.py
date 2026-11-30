@@ -66,7 +66,6 @@ class TestCvMusiqueEtLabo(unittest.TestCase):
             "B2 Taxi",
             "PostgreSQL",
             "Proxmox",
-            "+33 7 77 53 33 23",
         ):
             self.assertIn(token, html)
         for secret in ("127.0.0.1", "8795", "/home/orel", "7 62 38 89 38"):

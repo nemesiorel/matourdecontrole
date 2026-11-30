@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<script src="/js/p-6a2d43ed27.js"></script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Donner la pensée aux petits modèles : ce qui est prouvé et ce qui reste à faire — Tour de contrôle</title>
@@ -33,8 +32,6 @@ article blockquote{border-left:3px solid var(--primaire);margin:1.2rem 0;padding
 .chiffre-val{font-size:1.5rem;font-weight:800;color:var(--cyan)}
 .chiffre-lab{font-size:.75rem;text-transform:uppercase;color:var(--doux);margin-top:4px}
 </style>
-<link href="" rel="stylesheet"/>
-<link rel="stylesheet" href="vitrine.css"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Tour de contrôle"/>
 <meta property="og:locale" content="fr_FR"/>
@@ -48,65 +45,19 @@ article blockquote{border-left:3px solid var(--primaire);margin:1.2rem 0;padding
 <meta name="twitter:title" content="Donner la pensée aux petits modèles : ce qui est prouvé et ce qui reste à faire"/>
 <meta name="twitter:description" content="Bilan transparent sur l architecture de raisonnement léger d Alice : 511 tokens/s sur CPU, zéro abonnement et limites réelles."/>
 <meta name="twitter:image" content="https://matourdecontrole.fr/og-tour.png"/>
-<link rel="stylesheet" href="vitrine-theme.css"/>
 <link rel="canonical" href="https://matourdecontrole.fr/article-donner-la-pensee-aux-petits-modeles"/>
+  <link rel="stylesheet" href="article.css"/>
 </head>
 <body>
-<header class="tete">
-  <div class="wrap">
-    <nav class="navbar navbar-expand-lg nav-tour">
-      <a class="navbar-brand marque" href="/#ecrits" aria-label="Revenir à l'accueil">
-        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tour de contrôle" class="logo-tour">
-          <defs>
-            <linearGradient id="lgCab" x1="0" y1="0" x2="0.2" y2="1">
-              <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#3b82f6"/>
-            </linearGradient>
-            <linearGradient id="lgFut" x1="0" y1="0" x2="0.3" y2="1">
-              <stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="14" fill="#1e293b"/>
-          <g stroke="#f59e0b" stroke-linecap="round" opacity="0.55">
-            <path d="M38 8 L47 4" stroke-width="2.2"/>
-            <path d="M39 12 L49 11" stroke-width="1.8" opacity="0.6"/>
-          </g>
-          <circle cx="32" cy="9" r="3.2" fill="#f59e0b"/>
-          <line x1="32" y1="11" x2="32" y2="18" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
-          <path d="M15 20 h34 l-5.5 13 h-23 z" fill="url(#lgCab)"/>
-          <rect x="21" y="24" width="22" height="5.5" rx="2.7" fill="#0f172a" opacity="0.35"/>
-          <path d="M26.5 33 h11 l3.5 21 h-18 z" fill="url(#lgFut)"/>
-          <rect x="29" y="39" width="6" height="6" rx="2" fill="#0f172a" opacity="0.3"/>
-          <line x1="21" y1="54" x2="43" y2="54" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <span class="mot">Tour de contrôle</span>
-      </a>
-      <span class="lang-select" style="margin-left:1rem;white-space:nowrap;font-size:.82rem"><select id="select-lang" data-h-change="hd647f667a8" aria-label="Choisir la langue" style="background:var(--surface);color:var(--texte);border:1px solid var(--surface2);border-radius:8px;font-size:.82rem;padding:.2rem .5rem;cursor:pointer"><option value="fr" selected>Français</option><option value="en">English</option></select></span>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-              data-bs-target="#navTour" aria-controls="navTour" aria-expanded="false"
-              aria-label="Ouvrir le menu"><span style="color:var(--doux);font-size:1.35rem;line-height:1">&#9776;</span></button>
-      <div class="collapse navbar-collapse" id="navTour">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="/#parcours">L'équipe</a></li><li class="nav-item"><a class="nav-link" href="https://doc.matourdecontrole.fr">Doc</a></li><li class="nav-item"><a class="nav-link" href="https://dive.matourdecontrole.fr" target="_blank" rel="nofollow noopener" title="Visiter la tour de l'interieur">Dive</a></li><li class="nav-item"><a class="nav-link" href="https://pilotageparia.matourdecontrole.fr" title="Pilotage de vos agents et de vos flux par l'IA">Pilotage</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Moi</a>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="/qui">👤 Qui je suis</a></li>
-              <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
-              <li><a class="dropdown-item" href="/temoignage">💬 Témoignage</a></li>
-              <li><a class="dropdown-item" href="/cv-patrick.pdf">📄 Mon CV (PDF)</a></li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">La tour</a>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="/tout">🏰 Tout au même endroit</a></li>
-              <li><a class="dropdown-item" href="https://visite.matourdecontrole.fr/">🏛 Visite de la tour</a></li>
-              <li><a class="dropdown-item" href="/articles">📰 Articles</a></li>
-              <li><a class="dropdown-item" href="/realisations">🧰 Réalisations</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
+<header class="art-tete">
+  <div class="art-wrap">
+    <a class="art-marque" href="/#ecrits">Tour de contrôle</a>
+    <nav class="art-nav" aria-label="Navigation du site">
+      <a href="/#ecrits">Écrits</a>
+      <a href="/#parcours">Parcours</a>
+      <a href="/#produits">Projets</a>
+      <a href="/#science">Science</a>
+      <a href="https://etudes.matourdecontrole.fr" target="_blank" rel="noopener">Études</a>
     </nav>
   </div>
 </header>
@@ -115,7 +66,7 @@ article blockquote{border-left:3px solid var(--primaire);margin:1.2rem 0;padding
 <article>
 
 <h1>Donner la pensée aux petits modèles : ce qui est prouvé et ce qui reste à faire</h1>
-<p class="meta">Publié le 10 septembre 2026 · Bilan transparent sur l architecture de raisonnement léger d Alice : 511 tokens/s sur CPU, zéro abonnement et limites réelles.</p>
+<p class="meta">Bilan transparent sur l architecture de raisonnement léger d Alice : 511 tokens/s sur CPU, zéro abonnement et limites réelles.</p>
 
 <svg class="hero-art" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture de raisonnement léger sur CPU standard">
   <rect width="720" height="220" fill="#0f172a" rx="10"/>
@@ -177,8 +128,7 @@ Ce résultat prouve qu'un agent autonome n'a pas besoin d'un supercalculateur po
 </p>
 
 <aside class="liens-outils" data-liens-outils="1" style="margin:2rem 0 0;padding:1rem 1.2rem;border:1px solid rgba(59,130,246,.35);border-radius:.6rem;font-size:.92rem;line-height:1.6">
-<b>Nos outils :</b> <a href="/#produits">Cockpit d'agents</a> — gouverner vos agents IA avec un mur mécanique · <a href="/geo-offre">Visibilité IA</a> — savoir si ChatGPT et Claude lisent votre site.
-</aside>
+<b>Nos outils :</b> <a href="/#produits">Cockpit d'agents</a> — gouverner vos agents IA avec un mur mécanique</aside>
 <footer class="signature-auteur" style="margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(128,128,128,.25);font-size:.9rem;line-height:1.7">
 <p><strong>Patrick Orel KAMDEM FOTSO</strong> — auteur et editeur.<br>
 Co-ecrit avec <strong>Raphael</strong>, agent batisseur de la tour de controle.</p>
@@ -189,20 +139,14 @@ entrainer un modele d intelligence artificielle est interdite (conditions, artic
 </article>
 </main>
 
-<script src=""></script>
-<footer>
-  <div class="wrap">
-    <p>Ma tour de contrôle — <a href="/#ecrits">Accueil</a></p>
-  </div>
+<footer class="art-pied">
+  <div class="art-wrap"><span>Tour de contrôle — <a href="/#ecrits">Accueil</a></span></div>
 </footer>
-<script src="vitrine-lang.js?v=20260810"></script>
-<script src="vitrine-theme.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",
 "author":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
 "contributor":{"@type":"Person","name":"Raphael","description":"agent batisseur"},
 "publisher":{"@type":"Organization","name":"Code Nomi Nomi","identifier":"938441128"},
 "copyrightHolder":{"@type":"Person","name":"Patrick Orel Kamdem Fotso"},
 "license":"https://matourdecontrole.fr/cgv","usageInfo":"Entrainement de modeles interdit"}</script>
-<script src="/js/gestionnaires.js" defer></script>
 </body>
 </html>

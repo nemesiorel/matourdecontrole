@@ -1,0 +1,22 @@
+/* Habillage commun des articles — remplace vitrine.css / vitrine-theme.css (absents). */
+:root{--fond:#020817;--surface:#0f172a;--surface2:#1e293b;--texte:#e2e8f0;--doux:#94a3b8;--primaire:#3b82f6}
+
+.art-tete{position:sticky;top:0;z-index:60;background:rgba(2,8,23,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--surface2)}
+.art-wrap{max-width:900px;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;box-sizing:border-box}
+.art-marque{color:var(--texte);font-weight:700;text-decoration:none;font-size:1rem;white-space:nowrap}
+.art-marque:hover{color:#fff}
+.art-nav{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
+.art-nav a{color:var(--doux);text-decoration:none;font-size:.86rem}
+.art-nav a:hover{color:#fff}
+
+.art-pied{border-top:1px solid var(--surface2);margin-top:2.5rem;padding:1.2rem 1rem;color:var(--doux);font-size:.85rem;text-align:center}
+.art-pied a{color:var(--doux)}
+.art-pied a:hover{color:#fff}
+
+.retour-articles{display:inline-block;margin:1.4rem 0 0;color:var(--doux);font-size:.86rem;text-decoration:none}
+.retour-articles:hover{color:#fff}
+
+@media(max-width:620px){
+  .art-wrap{padding:.6rem .8rem}
+  .art-nav{margin-left:0;width:100%;gap:.9rem}
+}
