@@ -25,7 +25,7 @@
       "uri": "cv://projects",
       "name": "Featured Projects Catalog",
       "mimeType": "application/json",
-      "description": "Catalogue des projets phares (guard.matourdecontrole.fr, science.matourdecontrole.fr, labo.matourdecontrole.fr, etudes.matourdecontrole.fr)."
+      "description": "Catalogue des projets phares (science.matourdecontrole.fr, labo.matourdecontrole.fr, etudes.matourdecontrole.fr)."
     }
   ],
   "tools": [

@@ -1,3 +1,9 @@
+# robots.txt — matourdecontrole.fr
+# Lecture autorisée à tous les robots (moteurs de recherche et agents IA).
+# L'interdiction d'entraînement de modèles relève des conditions du site
+# (article 9), pas de ce fichier : on ne bloque donc aucun robot ici.
+
 User-agent: *
 Allow: /
+
 Sitemap: https://matourdecontrole.fr/sitemap.xml

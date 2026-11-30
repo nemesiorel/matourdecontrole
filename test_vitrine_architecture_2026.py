@@ -44,7 +44,7 @@ class TestVitrineArchitecture2026(unittest.TestCase):  # [NON SOURCÉ]
                 self.assertIn(anchor, html, f"{anchor} manquant dans {route}")  # [NON SOURCÉ]
             self.assertIn('id="top-nav"', html, route)  # [NON SOURCÉ]
             self.assertIn('id="btnMusiqueCv"', html, route)  # [NON SOURCÉ]
-            self.assertIn("https://guard.matourdecontrole.fr", html, route)  # [NON SOURCÉ]
+            self.assertNotIn("guard.matourdecontrole.fr", html, route)  # [NON SOURCÉ]
             self.assertIn("https://science.matourdecontrole.fr", html, route)  # [NON SOURCÉ]
             self.assertNotIn("NON SOURC", html, route)  # [NON SOURCÉ]
 
@@ -59,8 +59,7 @@ class TestVitrineArchitecture2026(unittest.TestCase):  # [NON SOURCÉ]
             "Ed25519",  # [NON SOURCÉ]
             "EU AI Act",  # [NON SOURCÉ]
             "Shadow DOM",  # [NON SOURCÉ]
-            "https://github.com/fotsopatrick/arthur-local-guard-kit",  # [NON SOURCÉ]
-            "https://github.com/fotsopatrick/open-science-3d-lab",  # [NON SOURCÉ]
+            "https://github.com/nemesiorel/open-science-3d-lab",  # [NON SOURCÉ]
         ):
             self.assertIn(attendu, html, attendu)  # [NON SOURCÉ]
 
@@ -104,15 +103,15 @@ class TestVitrineArchitecture2026(unittest.TestCase):  # [NON SOURCÉ]
             "CCNA",  # [NON SOURCÉ]
             "AZ-900",  # [NON SOURCÉ]
             "PC SOFT",  # [NON SOURCÉ]
-            "Londres",  # [NON SOURCÉ]
-            "Canada",  # [NON SOURCÉ]
         ):
             self.assertIn(jalon, html, jalon)  # [NON SOURCÉ]
+        for interdit in ("Londres", "Canada", "Lyon", "+33 7 77 53 33 23", "Certifications Officielles"):  # [NON SOURCÉ]
+            self.assertNotIn(interdit, html, interdit)  # [NON SOURCÉ]
         st_mcp, raw_mcp = self._get("/mcp.json")  # [NON SOURCÉ]
         self.assertEqual(st_mcp, 200)
         mcp = json.loads(raw_mcp)
         self.assertEqual(mcp["author"]["name"], "Patrick KAMDEM FOTSO")  # [NON SOURCÉ]
-        self.assertIn("guard.matourdecontrole.fr", raw_mcp)  # [NON SOURCÉ]
+        self.assertNotIn("guard.matourdecontrole.fr", raw_mcp)  # [NON SOURCÉ]
         self.assertIn("science.matourdecontrole.fr", raw_mcp)  # [NON SOURCÉ]
 
 

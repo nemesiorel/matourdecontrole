@@ -30,19 +30,19 @@ class TestCvMusiqueEtLabo(unittest.TestCase):
             "https://matourdecontrole.fr/etude-cockpit",
             "https://matourdecontrole.fr/etude-alice",
             "https://uravity.matourdecontrole.fr",
-            "https://github.com/fotsopatrick/control-tower",
-            "https://github.com/fotsopatrick/agent-gates",
-            "https://github.com/fotsopatrick/agent-tracer",
-            "https://github.com/fotsopatrick/arthur-desktop-ai",
-            "https://github.com/fotsopatrick/sentinelops",
-            "https://github.com/fotsopatrick/skill-sage",
+            "https://github.com/nemesiorel/control-tower",
+            "https://github.com/nemesiorel/agent-gates",
+            "https://github.com/nemesiorel/agent-tracer",
+            "https://github.com/nemesiorel/arthur-desktop-ai",
+            "https://github.com/nemesiorel/sentinelops",
+            "https://github.com/nemesiorel/skill-sage",
         ]
         for url in dead:
             self.assertNotIn(url, html)
         live = [
             "https://labo.matourdecontrole.fr",
             "https://etudes.matourdecontrole.fr",
-            "https://github.com/fotsopatrick",
+            "https://github.com/nemesiorel",
             "https://www.linkedin.com/in/patrick-kamdem-a39a419a",
             "https://www.youtube.com/@CodeNomiNomi",
         ]
